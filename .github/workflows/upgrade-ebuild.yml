@@ -299,10 +299,14 @@ jobs:
             x11-misc/cua-driver)
               SKILLS_FILE=".agent/skills/update-cua-driver.md"
               ;;
+            dev-util/utcp|dev-util/azdo-manuals|dev-util/github-manuals)
+              SKILLS_FILE=".agent/skills/update-agent-misc-tools.md"
+              ;;
           esac
 
           if [[ "${PACKAGE}" == media-gfx/d2 || "${PACKAGE}" == media-gfx/d2-mcp ||
-                "${PACKAGE}" == x11-misc/cua-driver ]]; then
+                "${PACKAGE}" == x11-misc/cua-driver || "${PACKAGE}" == dev-util/utcp ||
+                "${PACKAGE}" == dev-util/azdo-manuals || "${PACKAGE}" == dev-util/github-manuals ]]; then
             [[ -f "${SKILLS_FILE}" ]] || {
               echo "::error::Required package upgrade instructions missing: ${SKILLS_FILE}"
               exit 1
