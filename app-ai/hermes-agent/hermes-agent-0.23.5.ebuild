@@ -11,11 +11,11 @@ inherit distutils-r1 systemd
 DESCRIPTION="The agent that grows with you"
 HOMEPAGE="https://github.com/NousResearch/hermes-agent"
 
-# Tag v0.23.3 commit for install-stamp.json provenance
-HERMES_COMMIT="caafe5389ae585ef77387a962aee05b1bcf17029"
+# Tag v0.23.5 commit for install-stamp.json provenance
+HERMES_COMMIT="a428f5344f777ccafe389c79d5b09384abef1437"
 # github-copilot plugin (Copilot left core in 0.22.6): the sha the core's
 # plugin-catalog/github-copilot.yaml pins. Bump together with that file.
-HERMES_COPILOT_COMMIT="df8f1321941125d45dde71ab20196fbeea093191"
+HERMES_COPILOT_COMMIT="f9fd3a3f3990369e7a8b01eccc7fd2eba9f10bc7"
 HERMES_COPILOT_S="${WORKDIR}/hermes-labs-plugins-${HERMES_COPILOT_COMMIT}/github-copilot"
 # Pinned pnpm version from pm/lock.json for building ui-tui and web frontends.
 HERMES_PNPM_PV="12.15.0"
@@ -169,13 +169,6 @@ PATCHES=(
 src_prepare() {
 	sed -i -e "s/version = \"0.0.0\"/version = \"${PV}\"/" pyproject.toml || die
 	export HERMES_NIX_BUILD=1
-
-	if use copilot; then
-		pushd "${HERMES_COPILOT_S}" >/dev/null || die
-		# A fine-grained PAT needs the copilot-developer-cli integration id.
-		eapply "${FILESDIR}/${PN}-copilot-plugin-pat-integration-id.patch"
-		popd >/dev/null || die
-	fi
 
 	cat >> hermes_bootstrap.py <<- 'EOF' || die
 
