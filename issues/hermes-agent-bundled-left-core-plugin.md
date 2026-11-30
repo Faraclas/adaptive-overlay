@@ -2,10 +2,10 @@
 
 - Package: `app-ai/hermes-agent`
 - Patch: `files/hermes-agent-0.22.7-bundled-left-core-plugin.patch` (used
-  by 0.23.3 and 0.23.4)
+  by 0.23.4 and 0.23.5)
 - Upstream: none filed
-- Status: unfiled (checked 2026-11-26: `plugin_present()` unchanged in
-  v0.23.4)
+- Status: unfiled (checked 2026-11-29: `plugin_present()` unchanged in
+  v0.23.5)
 - Drop when: upstream lets a packaged install ship a left-core plugin
   (`hermes_cli/left_core_migration.py` `plugin_present()` sees it), or we
   stop shipping the github-copilot plugin in core's bundled dir.

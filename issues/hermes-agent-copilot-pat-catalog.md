@@ -1,9 +1,10 @@
 # hermes-agent: Copilot PAT model catalog fails; scoped token not found
 
 - Package: `app-ai/hermes-agent`
-- Patch: `files/hermes-agent-copilot-plugin-pat-integration-id.patch`
-  (against the github-copilot plugin, used by 0.23.3 with USE=copilot;
-  0.23.4's plugin pin includes the fix).
+- Patch: none. `files/hermes-agent-copilot-plugin-pat-integration-id.patch`
+  (against the github-copilot plugin, last used by 0.23.3 with
+  USE=copilot) was deleted on 2026-11-29 with the 0.23.3 ebuild; the
+  plugin pin of 0.23.4 and later includes the fix.
   The core patch (`hermes-agent-copilot-pat-discovery.patch`) went with
   the 0.22.5 ebuild (removed 2026-11-08).
 - Upstream: PRs https://github.com/NousResearch/hermes-agent/pull/51411
@@ -17,11 +18,11 @@
   for PATs). Related, OAuth logins only (not our PAT):
   https://github.com/NousResearch/hermes-labs-plugins/pull/77 (draft),
   core PR https://github.com/NousResearch/hermes-agent/pull/154360.
-- Status: resolved (v0.23.4; checked 2026-11-26: the release pins
-  `f9fd3a3`, whose `copilot_request_headers()` selects the integration
+- Status: resolved (v0.23.4; checked 2026-11-29: v0.23.4 and v0.23.5
+  pin `f9fd3a3`, whose `copilot_request_headers()` selects the integration
   ID from the token; #63 is closed)
-- Drop when: delete the patch after the last retained ebuild using the
-  older plugin pin is removed.
+- Drop when: done; the patch was deleted on 2026-11-29. Keep this file
+  as the record of the PAT findings.
 
 ## Problem
 
@@ -158,3 +159,8 @@ selects `copilot-developer-cli` for fine-grained PATs and passes the token
 through both catalog and client header paths. The issue is fixed in the
 release source, so the 0.23.4 ebuild no longer applies the local patch.
 The retained 0.23.3 ebuild still pins the older plugin and uses the patch.
+
+## 0.23.5 (2026-11-29)
+
+Same plugin pin (`f9fd3a3`). The 0.23.5 upgrade removed the 0.23.3
+ebuild, the last one applying the patch, so the patch file is deleted.
