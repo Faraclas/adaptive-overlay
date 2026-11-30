@@ -5,12 +5,14 @@
 - Upstream: https://github.com/NousResearch/hermes-agent/issues/158360
   (ours: #159067, a duplicate), fix PR
   https://github.com/NousResearch/hermes-agent/pull/158399
-- Status: fixed upstream, not yet released (checked 2026-11-26: #158399
-  is merged on `main` at `fa4ed19da3`, but the fix is not in `v0.23.4`)
-- Drop when: a release contains #158399 (`fa4ed19da3`) or an equivalent
-  fix and running gateways have cycled onto it; until then, an already
-  running `0.23.2`/`0.23.3`/`0.23.4` gateway keeps the old stop code in
-  memory, so keep recommending service-manager restarts in `pkg_postinst`.
+- Status: resolved (v0.23.5; checked 2026-11-29: the v0.23.5 tag
+  contains `fa4ed19da3`, and `gateway/run_shutdown.py` uses
+  `disarm_after_teardown()`)
+- Drop when: Panther and Tomcat both run a 0.23.5 or later gateway. The
+  upgrade from 0.23.4 still needs a service-manager restart, because the
+  running 0.23.4 gateway has the old stop code in memory. Keep the
+  `pkg_postinst` advice anyway: `systemctl --user restart` is correct with
+  or without the fix.
 
 ## Problem
 
@@ -59,7 +61,7 @@ After every upgrade, restart through the service manager instead of
   sets no `retry`, so it is not verified that a wedged stop gets killed.
   If it hangs, stop the service and kill the leftover process.
 
-The `pkg_postinst` message of 0.23.2, 0.23.3 and 0.23.4 says this.
+The `pkg_postinst` message of 0.23.4 and 0.23.5 says this.
 
 ## Upstream
 
@@ -81,6 +83,8 @@ The `pkg_postinst` message of 0.23.2, 0.23.3 and 0.23.4 says this.
   `ImportError` logs a warning without aborting `stop()`. `v0.23.4` was
   published before the merge, so the fix awaits a later release; pre-fix
   gateways still need a service-manager restart to move onto it.
+- 2026-11-28: v0.23.5 released with the fix (tag `a428f53` contains
+  `fa4ed19da3`).
 
 ## Notes
 
