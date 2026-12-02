@@ -95,3 +95,8 @@ workspace `Cargo.toml` (git deps, `rust-version`, new members). It does
   `ee52fd3`): no crate changes; `search-test` added to the manuals'
   `pkg_postinst`. Manifest, lint (`RedundantVersion` only) and build test with
   the verify scripts passed in `testenv-rust`.
+- 2026-12-02: utcp 0.2.9, azdo-manuals 7.1.6, github-manuals 0.1.5: no crate
+  changes (only the projects' own `version` lines); the oldest ebuilds renamed
+  with `git mv`, then given the newest ebuild's content (the manuals' oldest
+  lacked the `search-test` postinst). Manifest, lint (`RedundantVersion` only)
+  and build test with the verify scripts passed in `testenv-rust`.
