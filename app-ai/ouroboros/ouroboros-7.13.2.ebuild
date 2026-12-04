@@ -55,7 +55,7 @@ RDEPEND="
 	>=dev-python/jsonschema-4.0[${PYTHON_USEDEP}]
 	>=dev-python/mcp-1.30[${PYTHON_USEDEP}]
 	>=dev-python/openai-1.66.0[${PYTHON_USEDEP}]
-	>=dev-python/pillow-10.0[${PYTHON_USEDEP}]
+	>=dev-python/pillow-13.0.0[${PYTHON_USEDEP}]
 	dev-python/pip[${PYTHON_USEDEP}]
 	>=dev-python/pypdf-7.0[${PYTHON_USEDEP}]
 	>=dev-python/pytest-7.0[${PYTHON_USEDEP}]
