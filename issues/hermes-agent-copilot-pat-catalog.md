@@ -18,9 +18,9 @@
   for PATs). Related, OAuth logins only (not our PAT):
   https://github.com/NousResearch/hermes-labs-plugins/pull/77 (draft),
   core PR https://github.com/NousResearch/hermes-agent/pull/154360.
-- Status: resolved (v0.23.4; checked 2026-11-29: v0.23.4 and v0.23.5
-  pin `f9fd3a3`, whose `copilot_request_headers()` selects the integration
-  ID from the token; #63 is closed)
+- Status: resolved (v0.23.4; checked 2026-12-04: v0.23.6 still pins
+  `f9fd3a3`, whose `copilot_request_headers()` selects the integration ID
+  from the token; #63 is closed)
 - Drop when: done; the patch was deleted on 2026-11-29. Keep this file
   as the record of the PAT findings.
 
