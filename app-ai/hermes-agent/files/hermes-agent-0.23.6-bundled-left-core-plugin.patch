@@ -22,9 +22,6 @@ index 4ed4ad87..6ac19174 100644
 +        return True
 +    from providers import _BUNDLED_PLUGINS_DIR
 +    return (_BUNDLED_PLUGINS_DIR / plugin / "__init__.py").is_file()
- 
- 
- def _placed(home: Path, plugin: str) -> Path:
 diff --git a/tests/hermes_cli/test_left_core_bundled_plugin.py b/tests/hermes_cli/test_left_core_bundled_plugin.py
 new file mode 100644
 index 00000000..282e5f09
