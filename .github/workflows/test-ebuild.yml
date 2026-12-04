@@ -61,6 +61,14 @@ on:
         type: string
         default: ""
 
+      use_flags:
+        description: >
+          Optional space-separated Portage USE flags scoped to this package
+          via /etc/portage/package.use/zz-adaptive-overlay (e.g. "virtio-mem").
+        required: false
+        type: string
+        default: ""
+
 permissions:
   contents: read
   packages: read
@@ -125,6 +133,9 @@ jobs:
       # dependencies. A resolver failure fails the job, because an ebuild
       # whose deps cannot be resolved is unbuildable.
       - name: Install dependencies
+        env:
+          PKG_ATOM: ${{ inputs.package_dir }}
+          USE_FLAGS: ${{ inputs.use_flags }}
         run: |
           mkdir -p /etc/portage/package.accept_keywords
           cp "${GITHUB_WORKSPACE}/overlay/containers/package.accept_keywords" \
@@ -132,6 +143,11 @@ jobs:
           mkdir -p /etc/portage/package.license
           cp "${GITHUB_WORKSPACE}/overlay/containers/package.license" \
             /etc/portage/package.license/zz-adaptive-overlay
+          if [ -n "${USE_FLAGS}" ]; then
+            mkdir -p /etc/portage/package.use
+            printf '%s %s\n' "${PKG_ATOM}" "${USE_FLAGS}" \
+              > /etc/portage/package.use/zz-adaptive-overlay
+          fi
           cd "${{ steps.vars.outputs.pkg_dir }}"
           emerge -v -q --onlydeps --jobs "./${{ inputs.ebuild_file }}"
 

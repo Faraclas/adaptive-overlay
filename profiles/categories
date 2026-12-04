@@ -2,6 +2,7 @@ acct-group
 acct-user
 app-ai
 app-editors
+app-emulation
 app-misc
 dev-python
 dev-util

@@ -14,6 +14,7 @@ Currently included packages:
 - **app-ai/hermes-agent** - The agent that grows with you
 - **app-ai/ouroboros** - Self-creating AI agent with constitution and persistent identity
 - **app-editors/zed** - Fast, collaborative code editor
+- **app-emulation/vm-memscaler** - Dynamic host-side memory auto-scaler for libvirt/QEMU VMs
 - **app-misc/ai-voice-server** - A self-hosted, highly accurate, and GPU-accelerated voice dictation pipeline
 - **dev-util/agent-browser** - Browser automation CLI for AI agents (Chrome over CDP)
 - **dev-python/ddgs** - Metasearch library with DuckDuckGo and other search backends

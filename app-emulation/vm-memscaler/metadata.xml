@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <longdescription>
+    Dynamic host-side memory auto-scaler daemon and CLI for libvirt/QEMU
+    virtual machines, featuring an asymmetric fast-grow / slow-shrink control
+    loop, guest reboot and stale-telemetry guards, optional host memory
+    pressure awareness, and virtio-balloon / virtio-mem backend support.
+  </longdescription>
+  <use>
+    <flag name="virtio-mem">
+      Enable the optional virtio-mem hotplug backend (virsh update-memory-device),
+      pull libvirt[qemu] and QEMU runtime dependencies, and check host kernel options
+    </flag>
+  </use>
+  <upstream>
+    <remote-id type="github">Faraclas/adaptive-src</remote-id>
+  </upstream>
+</pkgmetadata>

@@ -412,5 +412,17 @@
     "repackage": false,
     "auto_upgrade": false,
     "notes": "First-party repo (Faraclas/agent-misc, github-manuals/). Intentionally excluded from scheduled auto_upgrade; after a release, trigger upgrade-ebuild.yml (workflow_dispatch) or update locally. See .agent/skills/update-agent-misc-tools.md."
+  },
+  {
+    "category": "app-emulation",
+    "name": "vm-memscaler",
+    "upstream_repo": "Faraclas/adaptive-src",
+    "upstream_type": "github-release",
+    "version_pattern": "vm-memscaler-v([0-9]+\\.[0-9]+\\.[0-9]+)",
+    "build_system": "cargo",
+    "cargo_subdir": "vm-memscaler",
+    "repackage": false,
+    "auto_upgrade": false,
+    "notes": "First-party repo (Faraclas/adaptive-src, vm-memscaler/). Intentionally excluded from scheduled auto_upgrade; after a release, trigger upgrade-ebuild.yml (workflow_dispatch) or update locally. See .agent/skills/update-adaptive-src-tools.md."
   }
 ]

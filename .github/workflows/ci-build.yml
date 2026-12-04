@@ -62,6 +62,12 @@ on:
         required: false
         type: string
         default: ""
+      use_flags:
+        description: >
+          Optional Portage USE flags for the package (e.g. virtio-mem)
+        required: false
+        type: string
+        default: ""
 
 jobs:
   # -----------------------------------------------------------------------
@@ -276,6 +282,7 @@ jobs:
 
             # Determine which container image to use for this package.
             # app-editors/zed requires the Zed/LLVM image.
+            USE_FLAGS=""
             if [ "${PKG_DIR}" = "app-editors/zed" ]; then
               IMAGE="ghcr.io/faraclas/adaptive-overlay/testenv-rust-desktop:latest"
               VERIFY="containers/testenv-rust-desktop/verify-zed.sh"
@@ -294,6 +301,10 @@ jobs:
             elif [ "${PKG_DIR}" = "media-gfx/d2" ] || [ "${PKG_DIR}" = "media-gfx/d2-mcp" ] || [ "${PKG_DIR}" = "dev-util/gitleaks" ] || [ "${PKG_DIR}" = "dev-util/utcp" ] || [ "${PKG_DIR}" = "dev-util/azdo-manuals" ] || [ "${PKG_DIR}" = "dev-util/github-manuals" ]; then
               IMAGE="ghcr.io/faraclas/adaptive-overlay/testenv-rust:latest"
               VERIFY="containers/testenv-rust/verify-${PKG_DIR##*/}.sh"
+            elif [ "${PKG_DIR}" = "app-emulation/vm-memscaler" ]; then
+              IMAGE="ghcr.io/faraclas/adaptive-overlay/testenv-rust:latest"
+              VERIFY="containers/testenv-rust/verify-vm-memscaler.sh"
+              USE_FLAGS="virtio-mem"
             elif echo "${PKG_DIR}" | grep -qE '^app-misc/ai-voice-server'; then
               IMAGE="ghcr.io/faraclas/adaptive-overlay/testenv-rust:latest"
               VERIFY=""
@@ -306,7 +317,7 @@ jobs:
             fi
 
             [ "${FIRST}" -eq 0 ] && PACKAGES="${PACKAGES},"
-            PACKAGES="${PACKAGES}{\"package_dir\":\"${PKG_DIR}\",\"ebuild_file\":\"${NEWEST}\",\"container_image\":\"${IMAGE}\",\"verify_script\":\"${VERIFY}\"}"
+            PACKAGES="${PACKAGES}{\"package_dir\":\"${PKG_DIR}\",\"ebuild_file\":\"${NEWEST}\",\"container_image\":\"${IMAGE}\",\"verify_script\":\"${VERIFY}\",\"use_flags\":\"${USE_FLAGS}\"}"
             FIRST=0
           done <<< "${CHANGED_DIRS}"
           PACKAGES="${PACKAGES}]"
@@ -346,6 +357,7 @@ jobs:
       ebuild_file: ${{ matrix.package.ebuild_file }}
       container_image: ${{ matrix.package.container_image }}
       verify_script: ${{ matrix.package.verify_script }}
+      use_flags: ${{ matrix.package.use_flags }}
 
   # -----------------------------------------------------------------------
   # Manual dispatch path: build the user-specified package directly.
@@ -364,3 +376,4 @@ jobs:
       ebuild_file: ${{ inputs.ebuild_file }}
       container_image: ${{ inputs.container_image }}
       verify_script: ${{ inputs.verify_script }}
+      use_flags: ${{ inputs.use_flags }}
