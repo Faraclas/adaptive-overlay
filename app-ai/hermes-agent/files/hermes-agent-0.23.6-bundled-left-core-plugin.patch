@@ -11,9 +11,7 @@ diff --git a/hermes_cli/left_core_migration/homes.py b/hermes_cli/left_core_migr
 index 4ed4ad87..6ac19174 100644
 --- a/hermes_cli/left_core_migration/homes.py
 +++ b/hermes_cli/left_core_migration/homes.py
-@@ -156,8 +156,13 @@ def _home_env(home: Path, name: str, *, process_env: bool) -> str:
- 
- 
+@@ -176,3 +176,8 @@
  def plugin_present(plugin: str, home: Path) -> bool:
 -    """Installed in *home* (enabled or not: a user who disabled it chose to). Read-only."""
 -    return (home / "plugins" / plugin).is_dir()
