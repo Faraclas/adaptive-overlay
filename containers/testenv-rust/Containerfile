@@ -11,8 +11,11 @@
 FROM ghcr.io/faraclas/adaptive-overlay/testenv:latest
 
 # -----------------------------------------------------------------------
-# Portage: keep rust-bin on stable (~amd64 would pull 1.100.0+; panther is on 1.99.1)
+# Portage: pin rust-bin 1.100.x to ~amd64 until 1.100 stabilizes (matches panther)
 # -----------------------------------------------------------------------
+RUN mkdir -p /etc/portage/package.accept_keywords && \
+    printf '=dev-lang/rust-bin-1.100* ~amd64\n' \
+        > /etc/portage/package.accept_keywords/rust
 
 # -----------------------------------------------------------------------
 # Portage: disable nvidia kernel modules globally
@@ -37,7 +40,8 @@ RUN getuto && \
 # -----------------------------------------------------------------------
 # Install the Rust toolchain (bin package to avoid massive compilation)
 # -----------------------------------------------------------------------
-RUN emerge --oneshot --quiet-build dev-lang/rust-bin
+RUN emerge --oneshot --quiet-build dev-lang/rust-bin && \
+    eselect rust set "$(eselect rust list | awk '/rust-bin-1\.100/{print $2; exit}')"
 
 # -----------------------------------------------------------------------
 # Install dependencies for app-misc/ai-voice-server
