@@ -1,0 +1,185 @@
+D2 0.10.1 supplemental bundled notices
+======================================
+
+D2 source: https://github.com/d2lang/d2
+Version: v0.10.1
+Source commit: fa801c8009c316d37bbbac3fa0a1e3b677445ab2
+
+This file supplements, and does not replace, D2's LICENSE.txt,
+THIRD_PARTY_NOTICES.txt, package-local notices, and the license and notice
+files supplied by its Go modules. The ebuild installs the upstream font,
+Pixel, and github-markdown-css notices alongside THIRD_PARTY_NOTICES.txt.
+The companion d2-0.10.1-module-sources.txt records the exact source archive
+and module graph. Source comment markers have been removed from the inline
+notices below; license text may be line-wrapped.
+
+1. Unicode 15.0.0 data: Unicode-DFS-2016
+========================================
+
+Module: github.com/rivo/uniseg v0.4.7
+Files: eastasianwidth.go, emojipresentation.go, graphemeproperties.go,
+lineproperties.go, sentenceproperties.go, and wordproperties.go
+These generated files identify Unicode 15.0.0 data as their input and
+September 5, 2023 as their generation date.
+
+Data sources:
+https://www.unicode.org/Public/15.0.0/ucd/EastAsianWidth.txt
+https://www.unicode.org/Public/15.0.0/ucd/LineBreak.txt
+https://www.unicode.org/Public/15.0.0/ucd/auxiliary/GraphemeBreakProperty.txt
+https://www.unicode.org/Public/15.0.0/ucd/auxiliary/SentenceBreakProperty.txt
+https://www.unicode.org/Public/15.0.0/ucd/auxiliary/WordBreakProperty.txt
+https://www.unicode.org/Public/15.0.0/ucd/emoji/emoji-data.txt
+
+Original data attribution, retained from the official Unicode 15.0.0 data:
+© 2022 Unicode®, Inc.
+Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+For terms of use, see https://www.unicode.org/terms_of_use.html
+
+The full historical Unicode data/software notice below is reproduced from
+the Unicode Consortium's ICU release-72-1 LICENSE, first notice only. It
+retains the original 1991-2022 copyright; unrelated ICU notices are not
+included and this does not assert that ICU is bundled with D2.
+Notice source:
+https://github.com/unicode-org/icu/blob/ff3514f257ea10afe7e710e9f946f68d256704b1/icu4c/LICENSE
+
+UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE
+
+See Terms of Use <https://www.unicode.org/copyright.html>
+for definitions of Unicode Inc.’s Data Files and Software.
+
+NOTICE TO USER: Carefully read the following legal agreement.
+BY DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING UNICODE INC.'S
+DATA FILES ("DATA FILES"), AND/OR SOFTWARE ("SOFTWARE"),
+YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT.
+IF YOU DO NOT AGREE, DO NOT DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE
+THE DATA FILES OR SOFTWARE.
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2022 Unicode, Inc. All rights reserved.
+Distributed under the Terms of Use in https://www.unicode.org/copyright.html.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Unicode data files and any associated documentation
+(the "Data Files") or Unicode software and any associated documentation
+(the "Software") to deal in the Data Files or Software
+without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, and/or sell copies of
+the Data Files or Software, and to permit persons to whom the Data Files
+or Software are furnished to do so, provided that either
+(a) this copyright and permission notice appear with all copies
+of the Data Files or Software, or
+(b) this copyright and permission notice appear in associated
+Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT OF THIRD PARTY RIGHTS.
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS
+NOTICE BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL
+DAMAGES, OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
+DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THE DATA FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder
+shall not be used in advertising or otherwise to promote the sale,
+use or other dealings in these Data Files or Software without prior
+written authorization of the copyright holder.
+
+
+2. Unicode 17.0.0 data: Unicode License V3
+==========================================
+
+Modules: github.com/go-text/typesetting v0.3.4 and golang.org/x/text v0.44.0.
+The go-text internal/unicodedata tables and x/text unicode/norm tables include
+Unicode 17.0.0 data. The Unicode 17.0.0 attribution below is retained from
+the official data release:
+https://www.unicode.org/Public/17.0.0/ucd/ReadMe.txt
+
+© 2025 Unicode®, Inc.
+Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+For terms of use and license, see https://www.unicode.org/terms_of_use.html
+
+The following is the complete official Unicode License V3 text retrieved on
+2026-10-23. Its 1991-2026 copyright is reproduced as published; it does not
+replace the original 2025 data attribution above or the historical Unicode
+data notice in section 1.
+Notice source: https://www.unicode.org/license.txt
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2026 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+
+3. HSLuv: original MIT notice
+=============================
+
+Module source: github.com/lucasb-eyer/go-colorful v1.4.1, hsluv.go
+That file identifies https://github.com/hsluv/hsluv-go as its source under
+MIT, but its original notice is not in the module's root LICENSE. This
+notice is preserved for the derived source; its inclusion does not assert
+that every HSLuv routine survives linking into the D2 executable.
+The source reference is unpinned. This is the latest master notice retrieved
+on 2026-10-23, not an identification of the original porting revision.
+Retrieved revision: cff9eb7ee0694105b0250075bb56243b1651165e
+Notice source:
+https://github.com/hsluv/hsluv-go/blob/cff9eb7ee0694105b0250075bb56243b1651165e/LICENSE.txt
+
+Copyright (c) 2015 Alexei Boronine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
