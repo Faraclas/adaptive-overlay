@@ -101,7 +101,7 @@ To ensure build consistency, packages in this overlay are automatically tested u
 - **`testenv-python-heavy`**: Used for AI applications and their dependencies (e.g., `app-ai/*` and `dev-python/*`)
 - **`testenv-audio`**: Used for digital audio workstations, hosts, and plugins (e.g., `media-sound/*`)
 - **`testenv-rust`**: Shared Rust/Go environment for headless applications
-  (e.g., `app-misc/ai-voice-server`, `media-gfx/d2`, and `media-gfx/d2-mcp`)
+  (e.g., `app-emulation/vm-memscaler`, `app-misc/ai-voice-server`, `media-gfx/d2`, and `media-gfx/d2-mcp`)
 - **`testenv`**: The lightweight base environment, used for everything else (e.g., `net-vpn/*`, `acct-user/*`, `acct-group/*`)
 
 When a pull request is submitted, `.github/workflows/ci-build.yml` automatically maps the ebuild to the correct container and attempts to build it using `emerge`.
