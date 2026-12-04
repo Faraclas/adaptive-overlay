@@ -587,7 +587,6 @@ CRATES="
 	x11@2.21.0
 	x11rb-protocol@0.13.2
 	x11rb@0.13.2
-	xkbcommon@0.9.0
 	xkeysym@0.2.1
 	yoke-derive@0.8.2
 	yoke@0.8.2
