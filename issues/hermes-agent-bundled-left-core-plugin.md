@@ -7,7 +7,10 @@
 - Upstream: none filed
 - Status: unfiled (checked 2026-12-04: `plugin_present()` still checks
   only the home plugin tree in v0.23.6; upstream moved it to
-  `hermes_cli/left_core_migration/homes.py`)
+  `hermes_cli/left_core_migration/homes.py`). The 0.23.6 patch's test
+  profile sets `COPILOT_GITHUB_TOKEN`: without a token, 0.23.6 adds a
+  separate "run `hermes auth add copilot`" notice
+  (`copilot_relogin_notice`) that this patch does not cover.
 - Drop when: upstream lets a packaged install ship a left-core plugin
   (`hermes_cli/left_core_migration/homes.py` `plugin_present()` sees it), or we
   stop shipping the github-copilot plugin in core's bundled dir.

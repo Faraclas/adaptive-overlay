@@ -8,10 +8,11 @@ from the catalog.
 Tracking: issues/hermes-agent-bundled-left-core-plugin.md
 
 diff --git a/hermes_cli/left_core_migration/homes.py b/hermes_cli/left_core_migration/homes.py
-index 4ed4ad87..6ac19174 100644
 --- a/hermes_cli/left_core_migration/homes.py
 +++ b/hermes_cli/left_core_migration/homes.py
-@@ -176,3 +176,8 @@
+@@ -174,8 +174,13 @@
+ 
+ 
  def plugin_present(plugin: str, home: Path) -> bool:
 -    """Installed in *home* (enabled or not: a user who disabled it chose to). Read-only."""
 -    return (home / "plugins" / plugin).is_dir()
@@ -22,12 +23,14 @@ index 4ed4ad87..6ac19174 100644
 +        return True
 +    from providers import _BUNDLED_PLUGINS_DIR
 +    return (_BUNDLED_PLUGINS_DIR / plugin / "__init__.py").is_file()
+ 
+ 
+ def _placed(home: Path, plugin: str) -> Path:
 diff --git a/tests/hermes_cli/test_left_core_bundled_plugin.py b/tests/hermes_cli/test_left_core_bundled_plugin.py
 new file mode 100644
-index 00000000..282e5f09
 --- /dev/null
 +++ b/tests/hermes_cli/test_left_core_bundled_plugin.py
-@@ -0,0 +1,87 @@
+@@ -0,0 +1,90 @@
 +"""A left-core plugin a distribution package ships in core's bundled ``plugins/model-providers/``
 +counts as installed for every home: discovery loads it there, so the migration must neither fetch
 +it again nor report the feature as off (with ``security.allow_lazy_installs: false`` it did so on
@@ -79,6 +82,9 @@ index 00000000..282e5f09
 +    home.mkdir()
 +    (home / "config.yaml").write_text(
 +        "model:\n  provider: copilot\nsecurity:\n  allow_lazy_installs: false\n", encoding="utf-8")
++    # A token the plugin reads, as with a PAT in COPILOT_GITHUB_TOKEN: without one, 0.23.6+ adds a
++    # separate "run `hermes auth add copilot`" notice that this patch is not about.
++    (home / ".env").write_text("COPILOT_GITHUB_TOKEN=github_pat_test\n", encoding="utf-8")
 +    monkeypatch.setenv("HERMES_HOME", str(home))
 +    return home
 +

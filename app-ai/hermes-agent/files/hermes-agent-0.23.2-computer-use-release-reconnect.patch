@@ -71,7 +71,7 @@ diff -ru a/tools/computer_use/schema.py b/tools/computer_use/schema.py
 diff -ru a/tools/computer_use/tool.py b/tools/computer_use/tool.py
 --- a/tools/computer_use/tool.py	2026-11-16 14:28:45.000000000 -0500
 +++ b/tools/computer_use/tool.py	2026-11-19 13:20:15.362168020 -0500
-@@ -281,3 +281,13 @@
+@@ -282,6 +282,16 @@
      if not action:
          return json.dumps({"error": "missing `action`"})
      session_id = str(kwargs.get("session_id") or "")  # approval-state / daemon-mode isolation key
@@ -85,6 +85,9 @@ diff -ru a/tools/computer_use/tool.py b/tools/computer_use/tool.py
 +                           "message": ("Released this session's cua-driver; desktop sharing for it is closed. "
 +                                       "The next computer_use call reconnects automatically — start with a fresh capture."
 +                                       if released else "No active cua-driver for this session; nothing to release.")})
+     # Bot Desktop lease: while a human drives the screen every action, capture included, is refused.
+     from tools.bot_desktop import lease as _bd_lease
+     from tools.bot_desktop.runtime import ensure_started_for_tool as _bd_ensure_started
 @@ -449,6 +459,7 @@
  _ACTION_SUGGESTIONS = {
      "hotkey": "key", "press_key": "key", "keypress": "key", "key_combo": "key", "shortcut": "key", "type_text": "type",
