@@ -62,10 +62,10 @@ RUN ACCEPT_LICENSE="*" emerge --oneshot --quiet-build \
     dev-util/nvidia-cuda-toolkit \
     x11-drivers/nvidia-drivers
 
-# D2's module declares Go 1.27. Keep preparation/builds on the installed
+# D2's module requires Go 1.27.4. Keep preparation/builds on the installed
 # compiler rather than allowing Go to download a toolchain implicitly.
 RUN mkdir -p /etc/portage/package.accept_keywords && \
-    printf '>=dev-lang/go-1.27.0 ~amd64\n' \
+    printf '>=dev-lang/go-1.27.4 ~amd64\n' \
         > /etc/portage/package.accept_keywords/go && \
-    emerge --oneshot --quiet-build '>=dev-lang/go-1.27.0' \
+    emerge --oneshot --quiet-build '>=dev-lang/go-1.27.4' \
         dev-vcs/git app-misc/jq app-arch/xz-utils

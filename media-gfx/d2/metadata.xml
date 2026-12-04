@@ -7,7 +7,8 @@
     diagrams to SVG, PNG, PDF, and other formats without a browser runtime.
   </longdescription>
   <use>
-    <flag name="mcp">Install the D2 Model Context Protocol server</flag>
+    <flag name="mcp">Install the separate Rust-based D2 MCP adapter</flag>
+    <flag name="video">Install FFmpeg for D2's video export</flag>
   </use>
   <upstream>
     <remote-id type="github">d2lang/d2</remote-id>

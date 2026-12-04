@@ -1,0 +1,84 @@
+D2 0.10.1 bundled module source availability
+===========================================
+
+D2 v0.10.1 source:
+https://github.com/d2lang/d2/tree/fa801c8009c316d37bbbac3fa0a1e3b677445ab2
+D2 source commit: fa801c8009c316d37bbbac3fa0a1e3b677445ab2
+D2 go.mod SHA-256:
+275557305dbc02ce7150b6348e84b1bcd6d9ff57ea23196dc1f572197441ec64
+D2 go.sum SHA-256:
+06572920a19e042a7e107d81bf13725ef745cab73fefd815a9dcd273c37c9a1d
+Minimum Go version: 1.27.4
+
+D2 is made available as source code under the Mozilla Public License 2.0;
+see LICENSE.txt and THIRD_PARTY_NOTICES.txt in that source tree.
+
+The exact Go dependency archive for this source release is:
+Archive filename: d2-0.10.1-go-deps.tar.xz
+Archive SHA-256:
+ea09cda3db5a6929af3655aa11864f07430cf9c720423c99d72dfacf9a9f06ce
+Published archive:
+https://github.com/Faraclas/adaptive-overlay/releases/download/d2-deps-0.10.1/d2-0.10.1-go-deps.tar.xz
+Provenance sidecar:
+https://github.com/Faraclas/adaptive-overlay/releases/download/d2-deps-0.10.1/d2-0.10.1-go-deps.json
+
+The sidecar binds the archive to the D2 tag, source commit, go.mod/go.sum
+hashes, and minimum Go version. The archive is a go-module cache rooted at
+go-mod/; it contains the exact module source graph, not a D2 binary, vendor
+tree, or replacement Go compiler. The ebuild installs license and notice
+files from the extracted module sources under
+usr/share/doc/d2-0.10.1/licenses/go-mod/.
+
+The v0.10.1 go.mod requirements are listed below. The archive also contains
+the module closure used by D2's tests.
+
+codeberg.org/go-pdf/fpdf v0.12.0
+github.com/PuerkitoBio/goquery v1.14.0
+github.com/alecthomas/chroma/v2 v2.27.0
+github.com/aymanbagabas/go-udiff v0.4.2
+github.com/coder/websocket v1.8.15
+github.com/d2lang/brotli v0.2.0
+github.com/d2lang/dagro v0.4.1
+github.com/d2lang/elk-go v0.3.2
+github.com/d2lang/mathjax-go v0.1.2
+github.com/d2lang/rough-go v0.2.0
+github.com/d2lang/util-go v0.2.0
+github.com/ericpauley/go-quantize v0.0.0-20200331213906-ae555eb2afa4
+github.com/fsnotify/fsnotify v1.10.1
+github.com/go-text/typesetting v0.3.4
+github.com/lucasb-eyer/go-colorful v1.4.1
+github.com/mazznoer/csscolorparser v0.2.0
+github.com/modelcontextprotocol/go-sdk v1.8.0
+github.com/rivo/uniseg v0.4.7
+github.com/spf13/pflag v1.1.0
+github.com/stretchr/testify v1.12.1
+github.com/yuin/goldmark/v2 v2.1.16
+golang.org/x/exp v0.0.0-20261120182113-8801fbdfac81
+golang.org/x/image v0.48.0
+golang.org/x/net v0.63.0
+golang.org/x/sync v0.25.0
+golang.org/x/sys v0.50.0
+golang.org/x/text v0.44.0
+github.com/andybalholm/cascadia v1.3.5
+github.com/dlclark/regexp2/v2 v2.13.2
+github.com/google/jsonschema-go v0.4.3
+github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
+github.com/segmentio/asm v1.1.3
+github.com/segmentio/encoding v0.5.4
+github.com/yosida95/uritemplate/v3 v3.0.2
+go.uber.org/multierr v1.11.0
+go.yaml.in/yaml/v3 v3.0.6
+golang.org/x/oauth2 v0.35.0
+golang.org/x/term v0.48.0
+golang.org/x/time v0.15.0
+golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da
+
+The compiled Go standard library is supplied by the selected build's Go
+toolchain, not by the module archive. Do not fetch modules or toolchains
+during the Portage build; the ebuild uses GOPROXY=off and
+GOTOOLCHAIN=local.
+
+D2's embedded asset and ported-source notices are recorded in
+THIRD_PARTY_NOTICES.txt, package-local NOTICE files, and
+d2-0.10.1-bundled-notices.txt. Supplementary inline runtime attributions are
+in d2-0.10.1-runtime-notices.txt.
