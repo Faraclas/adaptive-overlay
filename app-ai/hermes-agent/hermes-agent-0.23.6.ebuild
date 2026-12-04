@@ -11,8 +11,8 @@ inherit distutils-r1 systemd
 DESCRIPTION="The agent that grows with you"
 HOMEPAGE="https://github.com/NousResearch/hermes-agent"
 
-# Tag v0.23.4 commit for install-stamp.json provenance
-HERMES_COMMIT="8fc0374447313e276f6b9a2764bfc750190c966a"
+# Tag v0.23.6 commit for install-stamp.json provenance
+HERMES_COMMIT="a6d60eda2aa6d0bf59189a79647ca8e35600a141"
 # github-copilot plugin (Copilot left core in 0.22.6): the sha the core's
 # plugin-catalog/github-copilot.yaml pins. Bump together with that file.
 HERMES_COPILOT_COMMIT="f9fd3a3f3990369e7a8b01eccc7fd2eba9f10bc7"
@@ -87,6 +87,7 @@ RDEPEND="
 	dev-python/ptyprocess[${PYTHON_USEDEP}]
 	dev-python/pillow[${PYTHON_USEDEP}]
 	dev-python/aiohttp[${PYTHON_USEDEP}]
+	dev-python/qrcode[${PYTHON_USEDEP}]
 	dev-python/firecrawl-anydoc[${PYTHON_USEDEP}]
 	net-libs/nodejs
 	browser? ( dev-python/browser-harness[${PYTHON_USEDEP}] )
@@ -163,7 +164,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-0.23.2-copilot-plan-host-catalog.patch"
 	# The bundled github-copilot plugin counts as installed: no "Copilot is
 	# off" notice and no catalog fetch of a second copy on every start.
-	"${FILESDIR}/${PN}-0.22.7-bundled-left-core-plugin.patch"
+	"${FILESDIR}/${PN}-0.23.6-bundled-left-core-plugin.patch"
 )
 
 src_prepare() {
