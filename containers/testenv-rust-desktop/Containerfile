@@ -171,3 +171,5 @@ RUN emerge --oneshot --quiet-build --noreplace \
     x11-libs/libXi \
     x11-libs/libXtst \
     app-accessibility/at-spi2-core
+
+RUN eselect rust set "$(eselect rust list | awk '/rust-bin-1\.100/{print $2; exit}')"

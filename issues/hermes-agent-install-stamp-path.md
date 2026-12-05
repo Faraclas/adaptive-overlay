@@ -2,10 +2,10 @@
 
 - Package: `app-ai/hermes-agent`
 - Patch: `files/hermes-agent-0.22.5-install-stamp-path.patch` (used by
-  0.23.4 and 0.23.5)
+  0.23.5 and 0.23.6)
 - Upstream: none filed
-- Status: local (checked 2026-11-29: `install_stamp_path()` unchanged in
-  v0.23.5)
+- Status: local (checked 2026-12-04: `install_stamp_path()` still returns
+  the root-level stamp path in v0.23.6)
 - Drop when: upstream finds a stamp inside the installed package for
   wheel installs.
 

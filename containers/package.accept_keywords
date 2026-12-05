@@ -18,3 +18,7 @@ dev-python/anthropic ~amd64
 dev-python/docstring-parser ~amd64
 dev-python/pydantic-settings ~amd64
 dev-python/tqdm ~amd64
+
+# Zed >=1.31.0 requires Rust 1.100.0 (currently ~amd64 in ::gentoo)
+=dev-lang/rust-bin-1.100* ~amd64
+=dev-lang/rust-1.100* ~amd64

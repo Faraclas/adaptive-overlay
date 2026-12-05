@@ -81,7 +81,7 @@ with tempfile.TemporaryDirectory(prefix="verify-d2-") as directory:
            if not key.startswith("D2_")}
     env.update(HOME=directory, PATH="/usr/bin:/bin")
     layouts = run([str(binary), "layout"], env=env, cwd=work)
-    bundled = sorted(set(re.findall(r"^([\w-]+) \(bundled\) -", layouts, re.M)))
+    bundled = sorted(set(re.findall(r"^([\w-]+) \((?:bundled|built-in)\) -", layouts, re.M)))
     require({"dagre", "elk"}.issubset(bundled),
             f"Required bundled layouts missing:\n{layouts}")
     print(f"==> Bundled layouts: {', '.join(bundled)}", flush=True)
