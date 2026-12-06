@@ -47,8 +47,10 @@ RDEPEND="
 	sys-apps/ripgrep
 	sys-apps/ripgrep-all
 	dev-python/croniter[${PYTHON_USEDEP}]
+	>=dev-python/cryptography-51.0.1[${PYTHON_USEDEP}]
 	dev-python/ddgs[${PYTHON_USEDEP}]
 	dev-python/dulwich[${PYTHON_USEDEP}]
+	>=dev-python/filelock-4.3.3[${PYTHON_USEDEP}]
 	>=dev-python/gigachat-0.2.1[${PYTHON_USEDEP}]
 	>=dev-python/httptools-0.8.0[${PYTHON_USEDEP}]
 	dev-python/httpx2[${PYTHON_USEDEP}]
@@ -56,7 +58,7 @@ RDEPEND="
 	>=dev-python/mcp-1.30[${PYTHON_USEDEP}]
 	>=dev-python/openai-1.66.0[${PYTHON_USEDEP}]
 	>=dev-python/pillow-13.0.0[${PYTHON_USEDEP}]
-	dev-python/pip[${PYTHON_USEDEP}]
+	>=dev-python/pip-26.2.2[${PYTHON_USEDEP}]
 	>=dev-python/pypdf-7.0[${PYTHON_USEDEP}]
 	>=dev-python/pytest-7.0[${PYTHON_USEDEP}]
 	>=dev-python/pytest-timeout-2.1[${PYTHON_USEDEP}]
