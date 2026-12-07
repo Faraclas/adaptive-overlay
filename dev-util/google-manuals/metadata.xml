@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <longdescription>
+    Command-line tool that reads the tools of Google Workspace's MCP servers
+    (Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat, Tasks, People) through
+    dev-util/utcp, builds nine utcp manuals with the OAuth sign-in profile and
+    approval settings they need, and stages them in utcp.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Faraclas/agent-misc</remote-id>
+  </upstream>
+</pkgmetadata>

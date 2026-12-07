@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <longdescription>
+    Command-line tool that writes the powerbi utcp HTTP manual for the
+    Microsoft Power BI REST API (workspaces, semantic models, DAX queries,
+    refreshes, reports, exports) and stages it in dev-util/utcp.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Faraclas/agent-misc</remote-id>
+  </upstream>
+</pkgmetadata>

@@ -10,6 +10,7 @@ CRATES="
 	aead@0.5.2
 	aes-gcm@0.10.3
 	aes@0.8.4
+	aes@0.9.4
 	ahash@0.8.12
 	aho-corasick@1.1.5
 	alloc-no-stdlib@3.0.0
@@ -26,9 +27,18 @@ CRATES="
 	asn1-rs-derive@0.5.1
 	asn1-rs-impl@0.2.0
 	asn1-rs@0.6.2
+	async-broadcast@0.7.2
+	async-channel@2.5.0
 	async-compression@0.4.52
+	async-executor@1.14.1
+	async-io@2.6.0
+	async-lock@3.5.0
+	async-process@2.5.0
+	async-recursion@1.2.0
+	async-signal@0.2.14
 	async-stream-impl@0.3.6
 	async-stream@0.3.6
+	async-task@4.7.1
 	async-trait@0.1.92
 	atomic-waker@1.1.2
 	autocfg@1.5.1
@@ -45,7 +55,10 @@ CRATES="
 	bitflags@1.3.2
 	bitflags@2.13.2
 	block-buffer@0.10.4
+	block-buffer@0.12.1
 	block-padding@0.3.3
+	block-padding@0.4.2
+	blocking@1.7.0
 	brotli-decompressor@6.3.1
 	brotli@9.1.1
 	bumpalo@3.20.4
@@ -54,6 +67,7 @@ CRATES="
 	cassowary@0.3.0
 	castaway@0.2.4
 	cbc@0.1.2
+	cbc@0.2.1
 	cc@1.11.2
 	ccm@0.5.0
 	cfg-if@1.0.5
@@ -63,31 +77,39 @@ CRATES="
 	chacha20poly1305@0.10.1
 	chrono@0.4.45
 	cipher@0.4.4
+	cipher@0.5.2
 	clap@4.6.7
 	clap_builder@4.6.7
 	clap_derive@4.6.7
 	clap_lex@1.1.1
+	cmov@0.5.4
 	colorchoice@1.0.5
 	compact_str@0.10.0
 	compact_str@0.8.2
 	compression-codecs@0.4.47
 	compression-core@0.4.34
+	concurrent-queue@2.5.0
+	const-oid@0.10.3
 	const-oid@0.9.6
 	const-random-macro@0.1.16
 	const-random@0.1.18
 	core-foundation-sys@0.8.7
 	core-foundation@0.10.1
+	cpubits@0.1.1
 	cpufeatures@0.2.17
 	cpufeatures@0.3.1
 	crc-catalog@2.5.0
 	crc32fast@1.5.5
 	crc@3.4.0
+	crossbeam-utils@0.8.23
 	crossterm@0.28.1
 	crossterm_winapi@0.9.1
 	crunchy@0.2.4
 	crypto-bigint@0.5.5
 	crypto-common@0.1.7
+	crypto-common@0.2.2
 	ctr@0.9.2
+	ctutils@0.4.8
 	curve25519-dalek-derive@0.1.1
 	curve25519-dalek@4.1.3
 	darling@0.24.1
@@ -98,6 +120,7 @@ CRATES="
 	der@0.7.10
 	deranged@0.5.9
 	digest@0.10.7
+	digest@0.11.3
 	directories@5.0.1
 	dirs-sys@0.4.1
 	displaydoc@0.2.7
@@ -106,8 +129,13 @@ CRATES="
 	ecdsa@0.16.9
 	either@1.19.0
 	elliptic-curve@0.13.8
+	endi@1.1.1
+	enumflags2@0.7.12
+	enumflags2_derive@0.7.12
 	equivalent@1.0.3
 	errno@0.3.15
+	event-listener-strategy@0.5.4
+	event-listener@5.4.2
 	eventsource-stream@0.2.3
 	fastrand@2.5.0
 	ff@0.13.1
@@ -122,6 +150,7 @@ CRATES="
 	futures-core@0.3.34
 	futures-executor@0.3.34
 	futures-io@0.3.34
+	futures-lite@2.7.0
 	futures-macro@0.3.34
 	futures-sink@0.3.34
 	futures-task@0.3.34
@@ -139,9 +168,12 @@ CRATES="
 	hashbrown@0.15.5
 	hashbrown@0.17.1
 	heck@0.5.0
+	hermit-abi@0.5.3
 	hex@0.4.3
 	hkdf@0.12.4
+	hkdf@0.13.0
 	hmac@0.12.1
+	hmac@0.13.0
 	http-body-util@0.1.5
 	http-body@0.4.6
 	http-body@1.1.0
@@ -149,6 +181,7 @@ CRATES="
 	http@1.5.0
 	httparse@1.10.1
 	httpdate@1.0.3
+	hybrid-array@0.4.15
 	hyper-rustls@0.27.10
 	hyper-timeout@0.4.1
 	hyper-util@0.1.21
@@ -172,6 +205,7 @@ CRATES="
 	inotify-sys@0.1.8
 	inotify@0.11.5
 	inout@0.1.4
+	inout@0.2.6
 	instability@0.3.14
 	interceptor@0.15.0
 	ipnet@2.12.2
@@ -180,6 +214,7 @@ CRATES="
 	itertools@0.13.0
 	itoa@1.0.19
 	js-sys@0.3.107
+	keyring-core@1.1.0
 	kqueue-sys@1.1.2
 	kqueue@1.2.1
 	lazy_static@1.5.1
@@ -196,6 +231,7 @@ CRATES="
 	md-5@0.10.6
 	memchr@2.8.3
 	memoffset@0.7.1
+	memoffset@0.9.1
 	mime@0.3.18
 	minimal-lexical@0.2.1
 	miniz_oxide@0.9.1
@@ -205,9 +241,14 @@ CRATES="
 	notify-types@2.3.1
 	notify@8.2.2
 	num-bigint@0.4.8
+	num-complex@0.4.6
 	num-conv@0.2.2
 	num-integer@0.1.47
+	num-iter@0.1.46
+	num-rational@0.4.2
 	num-traits@0.2.19
+	num@0.4.3
+	oauth2@5.0.0
 	objc2-core-foundation@0.3.2
 	objc2-core-services@0.3.2
 	oid-registry@0.7.1
@@ -216,8 +257,10 @@ CRATES="
 	opaque-debug@0.3.1
 	openssl-probe@0.2.2
 	option-ext@0.2.0
+	ordered-stream@0.2.0
 	p256@0.13.2
 	p384@0.13.1
+	parking@2.2.1
 	parking_lot@0.12.5
 	parking_lot_core@0.9.12
 	paste@1.0.15
@@ -228,7 +271,9 @@ CRATES="
 	pin-project-lite@0.2.17
 	pin-project@1.1.13
 	pin-utils@0.1.1
+	piper@0.2.5
 	pkcs8@0.10.2
+	polling@3.11.0
 	poly1305@0.8.0
 	polyval@0.6.2
 	portable-atomic@1.15.0
@@ -236,6 +281,7 @@ CRATES="
 	powerfmt@0.2.1
 	ppv-lite86@0.2.21
 	primeorder@0.13.6
+	proc-macro-crate@3.5.0
 	proc-macro2@1.0.107
 	prost-derive@0.12.6
 	prost-types@0.12.6
@@ -288,6 +334,7 @@ CRATES="
 	scopeguard@1.2.0
 	sdp@0.10.0
 	sec1@0.7.3
+	secret-service@5.2.0
 	security-framework-sys@2.17.0
 	security-framework@3.7.0
 	semver@1.0.28
@@ -297,10 +344,12 @@ CRATES="
 	serde_json@1.0.154
 	serde_norway@0.9.42
 	serde_path_to_error@0.1.20
+	serde_repr@0.1.21
 	serde_spanned@0.6.9
 	serde_urlencoded@0.7.1
 	sha1@0.10.7
 	sha2@0.10.9
+	sha2@0.11.3
 	shlex@2.0.1
 	signal-hook-mio@0.2.5
 	signal-hook-registry@1.4.8
@@ -350,7 +399,10 @@ CRATES="
 	tokio@1.54.1
 	toml@0.8.23
 	toml_datetime@0.6.11
+	toml_datetime@1.1.3+spec-1.1.0
 	toml_edit@0.22.27
+	toml_edit@0.25.21+spec-1.1.0
+	toml_parser@1.1.7+spec-1.1.0
 	toml_write@0.1.2
 	tonic@0.11.0
 	tower-http@0.6.11
@@ -365,6 +417,7 @@ CRATES="
 	tungstenite@0.24.0
 	turn@0.11.0
 	typenum@1.20.1
+	uds_windows@1.2.1
 	unicase@2.10.0
 	unicode-ident@1.0.27
 	unicode-segmentation@1.13.3
@@ -411,6 +464,7 @@ CRATES="
 	windows-implement@0.60.2
 	windows-interface@0.59.3
 	windows-link@0.2.1
+	windows-native-keyring-store@1.1.0
 	windows-result@0.4.1
 	windows-strings@0.5.1
 	windows-sys@0.48.0
@@ -435,6 +489,7 @@ CRATES="
 	windows_x86_64_msvc@0.48.5
 	windows_x86_64_msvc@0.52.6
 	winnow@0.7.15
+	winnow@1.0.5
 	wit-bindgen@0.57.1
 	writeable@0.6.4
 	x25519-dalek@2.0.1
@@ -442,6 +497,11 @@ CRATES="
 	yasna@0.5.2
 	yoke-derive@0.8.4
 	yoke@0.8.4
+	zbus-secret-service-keyring-store@1.0.1
+	zbus@5.19.0
+	zbus_macros@5.19.0
+	zbus_names@4.3.5
+	zcheapstr@1.4.0
 	zerocopy-derive@0.8.63
 	zerocopy@0.8.63
 	zerofrom-derive@0.1.8
@@ -453,6 +513,9 @@ CRATES="
 	zerovec@0.11.9
 	zlib-rs@0.6.8
 	zmij@1.0.23
+	zvariant@5.15.1
+	zvariant_derive@5.15.1
+	zvariant_utils@4.2.0
 "
 
 inherit cargo systemd
@@ -474,7 +537,7 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="azdo-manuals github-manuals test"
+IUSE="azdo-manuals azure-manuals github-manuals google-manuals ms-graph-manuals powerbi-manuals sharepoint-manuals test"
 RESTRICT="!test? ( test )"
 
 RDEPEND="
@@ -482,7 +545,12 @@ RDEPEND="
 "
 PDEPEND="
 	azdo-manuals? ( dev-util/azdo-manuals )
+	azure-manuals? ( dev-util/azure-manuals )
 	github-manuals? ( dev-util/github-manuals )
+	google-manuals? ( dev-util/google-manuals )
+	ms-graph-manuals? ( dev-util/ms-graph-manuals )
+	powerbi-manuals? ( dev-util/powerbi-manuals )
+	sharepoint-manuals? ( dev-util/sharepoint-manuals )
 "
 BDEPEND="
 	test? ( net-libs/nodejs )
@@ -526,6 +594,8 @@ pkg_postinst() {
 	elog "To check the setup:                utcp doctor"
 	elog "Docs: /usr/share/doc/${PF}/operating.md*"
 	elog "For API tokens at daemon startup, see \"The Secrets Command\" in operating.md (section 3)"
+	elog "For OAuth sign-in (Microsoft Graph, Google, Azure DevOps), see \"OAuth Sign-In\" in operating.md:"
+	elog "a profile in ~/.config/utcp/oauth.toml, then utcp auth login <NAME>"
 	elog "and /usr/share/doc/${PF}/examples/secret-source.sh"
 	elog "The first utcp command creates ~/.config/utcp/settings.toml (all settings, commented); after an"
 	elog "upgrade it adds new settings and keeps a copy as settings.toml.bak."
@@ -534,6 +604,21 @@ pkg_postinst() {
 	fi
 	if use github-manuals; then
 		elog "To generate GitHub manuals:        github-manuals generate --stage"
+	fi
+	if use google-manuals; then
+		elog "To generate Google Workspace manuals: google-manuals generate --stage"
+	fi
+	if use ms-graph-manuals; then
+		elog "To generate Microsoft Graph manuals: ms-graph-manuals generate --stage"
+	fi
+	if use azure-manuals; then
+		elog "To generate Azure manuals:         azure-manuals generate --stage"
+	fi
+	if use powerbi-manuals; then
+		elog "To generate the Power BI manual:   powerbi-manuals generate --stage"
+	fi
+	if use sharepoint-manuals; then
+		elog "To generate the SharePoint manual: sharepoint-manuals generate --host <tenant>.sharepoint.com --stage"
 	fi
 	if [[ -n ${REPLACING_VERSIONS} ]]; then
 		elog "After upgrading: systemctl --user restart utcp-daemon, then utcp sync-ides --global"

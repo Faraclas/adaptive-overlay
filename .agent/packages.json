@@ -414,6 +414,66 @@
     "notes": "First-party repo (Faraclas/agent-misc, github-manuals/). Intentionally excluded from scheduled auto_upgrade; after a release, trigger upgrade-ebuild.yml (workflow_dispatch) or update locally. See .agent/skills/update-agent-misc-tools.md."
   },
   {
+    "category": "dev-util",
+    "name": "google-manuals",
+    "upstream_repo": "Faraclas/agent-misc",
+    "upstream_type": "github-release",
+    "version_pattern": "google-manuals-v([0-9]+\\.[0-9]+\\.[0-9]+)",
+    "build_system": "cargo",
+    "cargo_subdir": "google-manuals",
+    "repackage": false,
+    "auto_upgrade": false,
+    "notes": "First-party repo (Faraclas/agent-misc, google-manuals/). Intentionally excluded from scheduled auto_upgrade; after a release, trigger upgrade-ebuild.yml (workflow_dispatch) or update locally. See .agent/skills/update-agent-misc-tools.md."
+  },
+  {
+    "category": "dev-util",
+    "name": "ms-graph-manuals",
+    "upstream_repo": "Faraclas/agent-misc",
+    "upstream_type": "github-release",
+    "version_pattern": "ms-graph-manuals-v([0-9]+\\.[0-9]+\\.[0-9]+)",
+    "build_system": "cargo",
+    "cargo_subdir": "ms-graph-manuals",
+    "repackage": false,
+    "auto_upgrade": false,
+    "notes": "First-party repo (Faraclas/agent-misc, ms-graph-manuals/). Intentionally excluded from scheduled auto_upgrade; after a release, trigger upgrade-ebuild.yml (workflow_dispatch) or update locally. See .agent/skills/update-agent-misc-tools.md."
+  },
+  {
+    "category": "dev-util",
+    "name": "azure-manuals",
+    "upstream_repo": "Faraclas/agent-misc",
+    "upstream_type": "github-release",
+    "version_pattern": "azure-manuals-v([0-9]+\\.[0-9]+\\.[0-9]+)",
+    "build_system": "cargo",
+    "cargo_subdir": "azure-manuals",
+    "repackage": false,
+    "auto_upgrade": false,
+    "notes": "First-party repo (Faraclas/agent-misc, azure-manuals/). Intentionally excluded from scheduled auto_upgrade; after a release, trigger upgrade-ebuild.yml (workflow_dispatch) or update locally. See .agent/skills/update-agent-misc-tools.md."
+  },
+  {
+    "category": "dev-util",
+    "name": "powerbi-manuals",
+    "upstream_repo": "Faraclas/agent-misc",
+    "upstream_type": "github-release",
+    "version_pattern": "powerbi-manuals-v([0-9]+\\.[0-9]+\\.[0-9]+)",
+    "build_system": "cargo",
+    "cargo_subdir": "powerbi-manuals",
+    "repackage": false,
+    "auto_upgrade": false,
+    "notes": "First-party repo (Faraclas/agent-misc, powerbi-manuals/). Intentionally excluded from scheduled auto_upgrade; after a release, trigger upgrade-ebuild.yml (workflow_dispatch) or update locally. See .agent/skills/update-agent-misc-tools.md."
+  },
+  {
+    "category": "dev-util",
+    "name": "sharepoint-manuals",
+    "upstream_repo": "Faraclas/agent-misc",
+    "upstream_type": "github-release",
+    "version_pattern": "sharepoint-manuals-v([0-9]+\\.[0-9]+\\.[0-9]+)",
+    "build_system": "cargo",
+    "cargo_subdir": "sharepoint-manuals",
+    "repackage": false,
+    "auto_upgrade": false,
+    "notes": "First-party repo (Faraclas/agent-misc, sharepoint-manuals/). Intentionally excluded from scheduled auto_upgrade; after a release, trigger upgrade-ebuild.yml (workflow_dispatch) or update locally. See .agent/skills/update-agent-misc-tools.md."
+  },
+  {
     "category": "app-emulation",
     "name": "vm-memscaler",
     "upstream_repo": "Faraclas/adaptive-src",

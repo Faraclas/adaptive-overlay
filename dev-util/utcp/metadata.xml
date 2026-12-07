@@ -9,6 +9,11 @@
   <use>
     <flag name="azdo-manuals">Install <pkg>dev-util/azdo-manuals</pkg> to generate utcp manuals for Azure DevOps</flag>
     <flag name="github-manuals">Install <pkg>dev-util/github-manuals</pkg> to generate utcp manuals for GitHub</flag>
+    <flag name="google-manuals">Install <pkg>dev-util/google-manuals</pkg> to generate utcp manuals for Google Workspace</flag>
+    <flag name="ms-graph-manuals">Install <pkg>dev-util/ms-graph-manuals</pkg> to generate utcp manuals for Microsoft Graph</flag>
+    <flag name="azure-manuals">Install <pkg>dev-util/azure-manuals</pkg> to generate utcp manuals for Azure</flag>
+    <flag name="powerbi-manuals">Install <pkg>dev-util/powerbi-manuals</pkg> to generate a utcp manual for Power BI</flag>
+    <flag name="sharepoint-manuals">Install <pkg>dev-util/sharepoint-manuals</pkg> to generate a utcp manual for SharePoint Online</flag>
   </use>
   <upstream>
     <remote-id type="github">Faraclas/agent-misc</remote-id>

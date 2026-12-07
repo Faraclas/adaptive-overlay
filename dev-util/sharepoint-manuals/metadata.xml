@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <longdescription>
+    Command-line tool that writes the sharepoint utcp HTTP manual for
+    SharePoint Online REST APIs (pages, search, groups and permissions,
+    navigation, Recycle Bin) and stages it in dev-util/utcp.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Faraclas/agent-misc</remote-id>
+  </upstream>
+</pkgmetadata>

@@ -1,9 +1,11 @@
-# Skill: Updating utcp, azdo-manuals and github-manuals
+# Skill: Updating utcp and the manuals generators from agent-misc
 
 Read `.agent/instructions/general.md` first. Never install host tools, run
 sudo, or publish/commit anything without authorization.
 
-- Packages: `dev-util/utcp`, `dev-util/azdo-manuals`, `dev-util/github-manuals`.
+- Packages: `dev-util/utcp`, `dev-util/azdo-manuals`, `dev-util/github-manuals`,
+  `dev-util/google-manuals`, `dev-util/ms-graph-manuals`, `dev-util/azure-manuals`,
+  `dev-util/powerbi-manuals`, `dev-util/sharepoint-manuals`.
 - Upstream: one first-party monorepo, `Faraclas/agent-misc`, one folder and
   one tag stream per project. Its CI makes the GitHub release; the ebuilds
   build from the tag's source tarball.
@@ -13,6 +15,11 @@ sudo, or publish/commit anything without authorization.
   | `dev-util/utcp` | `utcp-rs` (workspace: `crates/utcp-core`, `crates/utcp-cli`) | `utcp-rs-vX.Y.Z` |
   | `dev-util/azdo-manuals` | `azdo-manuals` | `azdo-manuals-vX.Y.Z` |
   | `dev-util/github-manuals` | `github-manuals` | `github-manuals-vX.Y.Z` |
+  | `dev-util/google-manuals` | `google-manuals` | `google-manuals-vX.Y.Z` |
+  | `dev-util/ms-graph-manuals` | `ms-graph-manuals` | `ms-graph-manuals-vX.Y.Z` |
+  | `dev-util/azure-manuals` | `azure-manuals` | `azure-manuals-vX.Y.Z` |
+  | `dev-util/powerbi-manuals` | `powerbi-manuals` | `powerbi-manuals-vX.Y.Z` |
+  | `dev-util/sharepoint-manuals` | `sharepoint-manuals` | `sharepoint-manuals-vX.Y.Z` |
 
 - Maintained by the agent that maintains `agent-misc` (it releases upstream
   and bumps these ebuilds); other agents leave them alone unless asked.
@@ -26,7 +33,7 @@ sudo, or publish/commit anything without authorization.
 `scripts/upgrade-ebuild.sh dev-util/<name> --apply --json` resolves the
 latest release, checks the tag tarball, copies the ebuild, and diffs the
 workspace `Cargo.toml` (git deps, `rust-version`, new members). It does
-**not** regenerate `CRATES`. All three ebuilds list every crate inline.
+**not** regenerate `CRATES`. Every one of these ebuilds lists every crate inline.
 
 ## Upgrade procedure
 
@@ -48,19 +55,29 @@ workspace `Cargo.toml` (git deps, `rust-version`, new members). It does
    `name@version` sets, look up the licenses of **new** entries (crates.io
    API `/api/v1/crates/<name>/<ver>`, field `license`) and extend `LICENSE`
    when one is missing.
-3. `RUST_MIN_VER` (all three: `1.91.0`): upstream declares no
+3. `RUST_MIN_VER` (all of them: `1.91.0`): upstream declares no
    `rust-version` and builds with stable Rust. Raise it only when a new
    crate's `rust_version` (same crates.io API) exceeds it, or the build test
    fails on the toolchain. Never above the `testenv-rust` image's Rust
    (`containers/testenv-rust/Containerfile`); raising past it needs an image
    rebuild first.
 4. Cross-package requirements:
-   - `azdo-manuals` and `github-manuals` need `>=dev-util/utcp-<min>` in
-     `RDEPEND` and in `BDEPEND` for `test`. Keep `<min>` equal to
-     upstream's minimum: `MIN_UTCP` in `azdo-manuals/src/cli.rs`,
-     `MIN_VERSION` in `github-manuals/src/utcp.rs` (both 0.2.4 now).
-   - `dev-util/utcp` keeps `IUSE="azdo-manuals github-manuals test"` and
-     pulls the manuals packages through `PDEPEND`.
+   - The manuals packages need `>=dev-util/utcp-<min>` in `RDEPEND` and in
+     `BDEPEND` for `test`. Keep `<min>` equal to upstream's minimum:
+     `MIN_UTCP` in `azdo-manuals/src/cli.rs`, `MIN_VERSION` in
+     `<name>/src/utcp.rs` for the others. Now: azdo-manuals and
+     github-manuals 0.2.4, ms-graph/azure/powerbi/sharepoint-manuals 0.2.8,
+     google-manuals 0.4.0.
+   - `dev-util/utcp` has one USE flag per manuals package (plus `test`) and
+     pulls them through `PDEPEND`; a new manuals package gets a flag, a
+     `PDEPEND` line, a `pkg_postinst` line and a `metadata.xml` entry.
+   - A new package also needs: its `.agent/packages.json` entry, a
+     `containers/testenv-rust/verify-<name>.sh`, and its name in the
+     `testenv-rust` lists of `scripts/test-build.sh` (two),
+     `.github/workflows/ci-build.yml` and `upgrade-ebuild.yml`; otherwise
+     the build test runs in the generic image without the verify script.
+   - `ms-workIQ-manuals` has no ebuild: it is not released until Elias has a
+     Microsoft 365 Copilot license.
 5. Installed files: check that every path `src_install` uses still exists
    in the new tag. utcp: `packaging/systemd/utcp-daemon.service`,
    `README.md`, `NOTICE`, `docs/operating.md`, `../LICENSE`,
@@ -102,3 +119,11 @@ workspace `Cargo.toml` (git deps, `rust-version`, new members). It does
   with `git mv`, then given the newest ebuild's content (the manuals' oldest
   lacked the `search-test` postinst). Manifest, lint (`RedundantVersion` only)
   and build test with the verify scripts passed in `testenv-rust`.
+- 2026-12-07: utcp 0.4.0 (0.3.0 was never released on its own) and five new
+  packages: google-manuals, ms-graph-manuals, azure-manuals, powerbi-manuals,
+  sharepoint-manuals 0.1.0. utcp: 63 new crates (OAuth: Secret Service via
+  zbus, ring, aes), all MIT/Apache-2.0, max `rust_version` 1.89. google-manuals
+  pulls `aws-lc-sys` (C, built by its build script; ureq 3.6's default rustls
+  backend), which built in `testenv-rust` without extra dependencies. Manifest,
+  lint (`RedundantVersion` only) and `test-build.sh --test` with the verify
+  scripts passed in `testenv-rust` (utcp 488 tests; the manuals 4 to 18 each).

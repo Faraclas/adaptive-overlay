@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <longdescription>
+    Command-line tool that turns Microsoft's OpenAPI description of Microsoft
+    Graph v1.0 into twelve utcp HTTP manuals (OneDrive, SharePoint, Excel,
+    OneNote, Outlook, Teams, Planner, To Do, directory and more) and stages
+    them in dev-util/utcp.
+  </longdescription>
+  <upstream>
+    <remote-id type="github">Faraclas/agent-misc</remote-id>
+  </upstream>
+</pkgmetadata>
