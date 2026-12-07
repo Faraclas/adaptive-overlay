@@ -127,3 +127,12 @@ workspace `Cargo.toml` (git deps, `rust-version`, new members). It does
   backend), which built in `testenv-rust` without extra dependencies. Manifest,
   lint (`RedundantVersion` only) and `test-build.sh --test` with the verify
   scripts passed in `testenv-rust` (utcp 488 tests; the manuals 4 to 18 each).
+- 2026-12-07 (same day): utcp 0.4.1, google-manuals 0.1.1, github-manuals 0.1.6,
+  azdo-manuals 7.1.7. TLS switched to aws-lc-rs with post-quantum key exchange
+  in utcp and the three generators (rustls deprecated its ring provider), and
+  github/azdo-manuals end quietly on a closed pipe. New crates: aws-lc-rs,
+  aws-lc-sys (C, built by `cc` on Linux; `cmake` only for FIPS/no-asm builds,
+  so no new BDEPEND), cmake, dunce, fs_extra, jobserver, pkg-config (+ureq 3.6
+  for the generators); licenses already listed, max `rust_version` 1.85.
+  Manifest, lint (`RedundantVersion` only) and `test-build.sh --test` with the
+  verify scripts passed in `testenv-rust`.

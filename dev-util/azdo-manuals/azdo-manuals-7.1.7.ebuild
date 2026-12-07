@@ -15,6 +15,8 @@ CRATES="
 	anstyle-wincon@3.0.11
 	anstyle@1.0.14
 	autocfg@1.5.1
+	aws-lc-rs@1.19.0
+	aws-lc-sys@0.47.0
 	base64@0.23.1
 	bitflags@2.13.2
 	block-buffer@0.12.1
@@ -27,6 +29,7 @@ CRATES="
 	clap_builder@4.6.7
 	clap_derive@4.6.9
 	clap_lex@1.1.2
+	cmake@0.1.58
 	colorchoice@1.0.5
 	combine@4.6.9
 	const-oid@0.10.3
@@ -36,12 +39,14 @@ CRATES="
 	crc32fast@1.5.5
 	crypto-common@0.2.2
 	digest@0.11.3
+	dunce@1.0.5
 	equivalent@1.0.3
 	errno@0.3.15
 	fastrand@2.5.0
 	find-msvc-tools@0.1.15
 	flate2@1.1.11
 	foldhash@0.2.0
+	fs_extra@1.3.0
 	futures-core@0.3.34
 	futures-task@0.3.34
 	futures-util@0.3.34
@@ -61,6 +66,7 @@ CRATES="
 	jni-sys-macros@0.4.1
 	jni-sys@0.4.1
 	jni@0.22.4
+	jobserver@0.1.35
 	js-sys@0.3.107
 	libc@0.2.191
 	linux-raw-sys@0.12.1
@@ -73,6 +79,7 @@ CRATES="
 	openssl-probe@0.2.2
 	percent-encoding@2.3.2
 	pin-project-lite@0.2.18
+	pkg-config@0.3.34
 	proc-macro2@1.0.107
 	quote@1.0.47
 	r-efi@6.0.0
@@ -87,7 +94,7 @@ CRATES="
 	rustls-platform-verifier-android@0.2.0
 	rustls-platform-verifier@0.7.1
 	rustls-webpki@0.103.17
-	rustls@0.23.46
+	rustls@0.23.48
 	rustversion@1.0.23
 	same-file@1.0.6
 	schannel@0.1.30
@@ -114,8 +121,8 @@ CRATES="
 	typenum@1.20.1
 	unicode-ident@1.0.27
 	untrusted@0.9.0
-	ureq-proto@0.7.1
-	ureq@3.5.2
+	ureq-proto@0.7.2
+	ureq@3.6.0
 	utf8-zero@0.8.1
 	utf8parse@0.2.2
 	walkdir@2.5.0
@@ -125,7 +132,6 @@ CRATES="
 	wasm-bindgen-shared@0.2.130
 	wasm-bindgen@0.2.130
 	webpki-root-certs@1.0.12
-	webpki-roots@1.0.12
 	winapi-util@0.1.11
 	windows-core@0.62.2
 	windows-implement@0.60.2
