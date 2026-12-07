@@ -78,8 +78,10 @@ workspace `Cargo.toml` (git deps, `rust-version`, new members). It does
    `docs/operating.md` upgrade section (for the manuals: `generate --stage`,
    `utcp diff`, `read-test` for azdo, `search-test --staged`, promote).
 8. `scripts/manifest.sh dev-util/<name>`, `scripts/lint.sh dev-util/<name>`,
-   then `scripts/test-build.sh dev-util/<name> <name>-<ver>.ebuild`. The
-   build test runs `containers/testenv-rust/verify-<name>.sh`. Expect a
+   then `scripts/test-build.sh dev-util/<name> <name>-<ver>.ebuild --test`.
+   `--test` runs the ebuild's `src_test` too (USE=test for this package only,
+   FEATURES=test); without it the tests never run. The build test also runs
+   `containers/testenv-rust/verify-<name>.sh`. Expect a
    `RedundantVersion` lint note while the previous ebuild is kept.
 9. Keep the previous ebuild: rename the oldest one to the new version
    (`git mv`), so two versions remain. Commit the `metadata/md5-cache`
