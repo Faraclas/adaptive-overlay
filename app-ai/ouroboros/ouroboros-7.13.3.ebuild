@@ -47,18 +47,18 @@ RDEPEND="
 	sys-apps/ripgrep
 	sys-apps/ripgrep-all
 	dev-python/croniter[${PYTHON_USEDEP}]
-	>=dev-python/cryptography-51.0.1[${PYTHON_USEDEP}]
+	>=dev-python/cryptography-50.0.2[${PYTHON_USEDEP}]
 	dev-python/ddgs[${PYTHON_USEDEP}]
 	dev-python/dulwich[${PYTHON_USEDEP}]
-	>=dev-python/filelock-4.3.3[${PYTHON_USEDEP}]
 	>=dev-python/gigachat-0.2.1[${PYTHON_USEDEP}]
 	>=dev-python/httptools-0.8.0[${PYTHON_USEDEP}]
 	dev-python/httpx2[${PYTHON_USEDEP}]
 	>=dev-python/jsonschema-4.0[${PYTHON_USEDEP}]
 	>=dev-python/mcp-1.30[${PYTHON_USEDEP}]
 	>=dev-python/openai-1.66.0[${PYTHON_USEDEP}]
+	dev-python/packaging[${PYTHON_USEDEP}]
 	>=dev-python/pillow-13.0.0[${PYTHON_USEDEP}]
-	>=dev-python/pip-26.2.2[${PYTHON_USEDEP}]
+	>=dev-python/pip-26.2.1[${PYTHON_USEDEP}]
 	>=dev-python/pypdf-7.0[${PYTHON_USEDEP}]
 	>=dev-python/pytest-7.0[${PYTHON_USEDEP}]
 	>=dev-python/pytest-timeout-2.1[${PYTHON_USEDEP}]
@@ -89,13 +89,21 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 
 src_prepare() {
-	# 1. Strip unused lazy-only huggingface_hub dependency.
-	# 2. Relax mcp and tree-sitter upper bounds for adaptive-overlay/::gentoo.
+	# 1. Strip unused lazy-only huggingface_hub and its transitive filelock floor.
+	# 2. Relax cryptography, pip, mcp, and tree-sitter bounds for ::gentoo/adaptive-overlay
+	#    (Gentoo's unbundled pip-26.2.1 already uses system ca-certificates without emSign G3).
 	sed -i \
 		-e '/"huggingface_hub",/d' \
+		-e '/"filelock>=[^"]*",/d' \
+		-e 's/"cryptography>=51.0.1"/"cryptography>=50.0.2"/' \
+		-e 's/"pip>=26.2.2"/"pip>=26.2.1"/' \
 		-e 's/"mcp>=[^"]*"/"mcp>=1.30"/' \
 		-e 's/"tree-sitter>=0.23.2,<0.25"/"tree-sitter>=0.23.2"/' \
 		pyproject.toml || die
+
+	sed -i \
+		-e 's/^_PIP_FLOOR = "26\.2\.2"$/_PIP_FLOOR = "26.2.1"/' \
+		ouroboros/marketplace/isolated_deps.py || die
 
 	distutils-r1_src_prepare
 }
