@@ -588,9 +588,9 @@ pkg_postinst() {
 	elog "To check the setup:                utcp doctor"
 	elog "Docs: /usr/share/doc/${PF}/operating.md*"
 	elog "For API tokens at daemon startup, see \"The Secrets Command\" in operating.md (section 3)"
+	elog "and /usr/share/doc/${PF}/examples/secret-source.sh"
 	elog "For OAuth sign-in (Microsoft Graph, Google, Azure DevOps), see \"OAuth Sign-In\" in operating.md:"
 	elog "a profile in ~/.config/utcp/oauth.toml, then utcp auth login <NAME>"
-	elog "and /usr/share/doc/${PF}/examples/secret-source.sh"
 	elog "The first utcp command creates ~/.config/utcp/settings.toml (all settings, commented); after an"
 	elog "upgrade it adds new settings and keeps a copy as settings.toml.bak."
 	if use azdo-manuals; then
