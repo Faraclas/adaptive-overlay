@@ -22,7 +22,9 @@ sudo, or publish/commit anything without authorization.
   | `dev-util/sharepoint-manuals` | `sharepoint-manuals` | `sharepoint-manuals-vX.Y.Z` |
 
 - Maintained by the agent that maintains `agent-misc` (it releases upstream
-  and bumps these ebuilds); other agents leave them alone unless asked.
+  and bumps these ebuilds; since 2026-12-07 that includes the Microsoft-side
+  generators, taken over from the retired Work IQ agent); other agents leave
+  them alone unless asked.
 - `auto_upgrade` is `false` on purpose: they are released often, so the
   schedule skips them. After a release, either start the normal upgrade
   run (`gh workflow run upgrade-ebuild.yml -f package=dev-util/utcp`) or
@@ -136,3 +138,7 @@ workspace `Cargo.toml` (git deps, `rust-version`, new members). It does
   for the generators); licenses already listed, max `rust_version` 1.85.
   Manifest, lint (`RedundantVersion` only) and `test-build.sh --test` with the
   verify scripts passed in `testenv-rust`.
+- 2026-12-07 (evening): ms-graph-manuals, azure-manuals, powerbi-manuals,
+  sharepoint-manuals 0.1.1 (SIGPIPE; ms-graph-manuals also aws-lc-rs TLS, its
+  new crates as for the others). Manifest, lint (`RedundantVersion` only) and
+  `test-build.sh --test` with the verify scripts passed in `testenv-rust`.
