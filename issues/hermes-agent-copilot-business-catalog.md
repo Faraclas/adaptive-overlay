@@ -5,12 +5,14 @@
   (used by 0.23.5 and 0.23.6). Rebuilt from the 0.22.7 patch, removed
   with the 0.23.1 ebuild: 0.23.2 added an import above the first hunk.
   The 0.22.5 backport went with the 0.22.5 ebuild (removed 2026-11-08).
-- Upstream: issue https://github.com/NousResearch/hermes-agent/issues/142480,
-  PR https://github.com/NousResearch/hermes-agent/pull/142481
-- Status: open (re-checked 2026-12-04: #142480 and #142481 remain open;
-  not fixed in v0.23.6)
-- Drop when: a packaged release contains #142481 (or another fix for
-  #142480) and the picker lists the live catalog with
+- Upstream: issue <https://github.com/NousResearch/hermes-agent/issues/142480>,
+  PR <https://github.com/NousResearch/hermes-agent/pull/142481>,
+  plugin PR <https://github.com/NousResearch/hermes-labs-plugins/pull/143>
+- Status: open (re-checked 2026-12-08: #142480, #142481 at `c3b9a046`, and
+  hermes-labs-plugins#143 remain open; not fixed in v0.23.6)
+- Drop when: a packaged release contains #142481, or contains #165971 together
+  with a pinned `github-copilot` plugin sha containing hermes-labs-plugins#143,
+  and the picker lists the live catalog with
   `base_url: https://api.business.githubcopilot.com`.
 
 ## Problem
@@ -58,7 +60,17 @@ only changes the catalog request headers.
   (`base_url: https://api.individual.githubcopilot.com`): the forced
   refresh returns the live catalog (25 models, `fallback=false`) instead
   of the 17-model fallback; the PR's 22 tests pass.
-  https://github.com/NousResearch/hermes-agent/pull/142481#issuecomment-6503180226
+  <https://github.com/NousResearch/hermes-agent/pull/142481#issuecomment-6503180226>
+- Post-v0.23.6 `main` merged #165971 (`relay_aware_catalog` opt-in on
+  `ProviderProfile` and `_configured_relay_base_url(provider, *,
+  respect_opt_in: bool = True)`), paired with
+  <https://github.com/NousResearch/hermes-labs-plugins/pull/143> opting the
+  `github-copilot` plugin in so its own host check handles plan hosts.
+- On 2026-12-08 (`7283d053..c3b9a046`, 24 tests), #142481 rebased onto #165971:
+  `is_claimed_root_route()` now runs only when the profile does not opt into
+  `relay_aware_catalog` (`not opted_in`, preventing a core credentialed fetch
+  when an opt-in catalog source explicitly declines a claimed root) and stays
+  inside the `try / except Exception:` block so lookup failures stay relays.
 
 ## Our patch
 
@@ -72,13 +84,14 @@ PR's 22 tests plus `test_models_relay_base_url.py` pass on v0.22.7 with
 our patch stack; `verify-hermes-agent.sh` checks the business, individual
 and trailing-slash roots are native and paths, ports and http stay relays.
 
-0.22.5 (historical; that ebuild and its backport are gone): same helper name (`hermes_cli/route_identity.is_claimed_root_route`), same
-rule and the same one-line hook in `_configured_relay_base_url()` as the
-PR. 0.22.5 has no `profile_for_host` or profile `hostnames`, so the claim
-is a table in `route_identity.py`: `copilot` -> `githubcopilot.com`. It
-does not claim `models.github.ai` (the upstream plugin does; we don't need
-it). Tests: `tests/hermes_cli/test_models_claimed_host_route.py`, the PR's
-cases run against the real Copilot profile.
+0.22.5 (historical; that ebuild and its backport are gone): same helper name
+(`hermes_cli/route_identity.is_claimed_root_route`), same rule and the same
+one-line hook in `_configured_relay_base_url()` as the PR. 0.22.5 has no
+`profile_for_host` or profile `hostnames`, so the claim is a table in
+`route_identity.py`: `copilot` -> `githubcopilot.com`. It does not claim
+`models.github.ai` (the upstream plugin does; we don't need it). Tests:
+`tests/hermes_cli/test_models_claimed_host_route.py`, the PR's cases run
+against the real Copilot profile.
 
 Safe for credentials: the native Copilot catalog always fetches from
 `api.githubcopilot.com/models`, whatever `base_url` says.
@@ -93,8 +106,19 @@ lists the live Copilot Business catalog.
 ## Notes
 
 - Posted our live Business-account result on #142481 (2026-10-28):
-  https://github.com/NousResearch/hermes-agent/pull/142481#issuecomment-6475539403
+  <https://github.com/NousResearch/hermes-agent/pull/142481#issuecomment-6475539403>
 - When moving to a release with #144788 (Copilot as a plugin), check
   whether #142481 landed; if not, the patch must be redone against that
   core, using `profile_for_host`. Done for 0.22.7 (2026-11-05): the PR's
   current revision already uses `profile_for_host`, so it is carried as is.
+- Next upgrade past 0.23.6 (once #165971 is in the release tag):
+  1. Keep `0.23.2-copilot-plan-host-catalog.patch` untouched for 0.23.5 and
+     0.23.6 (`#165971` is not in v0.23.6).
+  2. If the new release includes #142481 **or** its
+     `plugin-catalog/github-copilot.yaml` (`HERMES_COPILOT_COMMIT`) includes
+     hermes-labs-plugins#143 alongside #165971: drop the core plan-host patch
+     from the new ebuild and verify live Business catalog discovery.
+  3. If the new release includes #165971 without #142481 or #143: the 0.23.2
+     patch will conflict in `_configured_relay_base_url()`; replace it for the
+     new ebuild with #142481 head `c3b9a046` (renamed to
+     `hermes-agent-<ver>-copilot-plan-host-catalog.patch`).
