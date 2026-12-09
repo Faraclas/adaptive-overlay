@@ -188,5 +188,7 @@ pkg_postinst() {
 	elog "    ms-graph-manuals generate --stage"
 	elog "Then configure MSGRAPH_TOKEN in ~/.config/utcp/oauth.toml, run utcp auth login MSGRAPH_TOKEN,"
 	elog "check with ms-graph-manuals search-test --staged, and promote the msgraph_* manuals."
+	elog "After upgrading ms-graph-manuals, run generate --stage again, then utcp diff and promote."
+	elog "0.1.2 renames the 14 OneNote tools with my in their names: list_my_pages is now list_pages."
 	elog "Docs: /usr/share/doc/${PF}/operating.md* and README.md*"
 }

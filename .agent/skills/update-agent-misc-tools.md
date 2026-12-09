@@ -150,3 +150,8 @@ workspace `Cargo.toml` (git deps, `rust-version`, new members). It does
   but memchr 2.8.3 and serde_json 1.0.154; USE flag ms-workiq-manuals on
   dev-util/utcp, verify script, packages.json, test-build/ci-build/upgrade
   lists.
+- 2026-12-09: azure, powerbi, sharepoint-manuals 0.1.2, ms-graph-manuals 0.1.3,
+  ms-workiq-manuals 0.1.1: `search-test --staged` also counts the active
+  manuals (it failed or skipped every case when only other manuals were
+  staged). No crate changes. Manifest, lint (`RedundantVersion` only) and
+  `test-build.sh --test` with the verify scripts passed.
