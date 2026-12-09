@@ -5,7 +5,8 @@ sudo, or publish/commit anything without authorization.
 
 - Packages: `dev-util/utcp`, `dev-util/azdo-manuals`, `dev-util/github-manuals`,
   `dev-util/google-manuals`, `dev-util/ms-graph-manuals`, `dev-util/azure-manuals`,
-  `dev-util/powerbi-manuals`, `dev-util/sharepoint-manuals`.
+  `dev-util/powerbi-manuals`, `dev-util/sharepoint-manuals`,
+  `dev-util/ms-workiq-manuals`.
 - Upstream: one first-party monorepo, `Faraclas/agent-misc`, one folder and
   one tag stream per project. Its CI makes the GitHub release; the ebuilds
   build from the tag's source tarball.
@@ -20,6 +21,7 @@ sudo, or publish/commit anything without authorization.
   | `dev-util/azure-manuals` | `azure-manuals` | `azure-manuals-vX.Y.Z` |
   | `dev-util/powerbi-manuals` | `powerbi-manuals` | `powerbi-manuals-vX.Y.Z` |
   | `dev-util/sharepoint-manuals` | `sharepoint-manuals` | `sharepoint-manuals-vX.Y.Z` |
+  | `dev-util/ms-workiq-manuals` | `ms-workIQ-manuals` (binary `ms-workiq-manuals`) | `ms-workIQ-manuals-vX.Y.Z` |
 
 - Maintained by the agent that maintains `agent-misc` (it releases upstream
   and bumps these ebuilds; since 2026-12-07 that includes the Microsoft-side
@@ -68,7 +70,7 @@ workspace `Cargo.toml` (git deps, `rust-version`, new members). It does
      `BDEPEND` for `test`. Keep `<min>` equal to upstream's minimum:
      `MIN_UTCP` in `azdo-manuals/src/cli.rs`, `MIN_VERSION` in
      `<name>/src/utcp.rs` for the others. Now: azdo-manuals and
-     github-manuals 0.2.4, ms-graph/azure/powerbi/sharepoint-manuals 0.2.8,
+     github-manuals 0.2.4, ms-graph/azure/powerbi/sharepoint/ms-workiq-manuals 0.2.8,
      google-manuals 0.4.0.
    - `dev-util/utcp` has one USE flag per manuals package (plus `test`) and
      pulls them through `PDEPEND`; a new manuals package gets a flag, a
@@ -78,8 +80,6 @@ workspace `Cargo.toml` (git deps, `rust-version`, new members). It does
      `testenv-rust` lists of `scripts/test-build.sh` (two),
      `.github/workflows/ci-build.yml` and `upgrade-ebuild.yml`; otherwise
      the build test runs in the generic image without the verify script.
-   - `ms-workIQ-manuals` has no ebuild: it is not released until Elias has a
-     Microsoft 365 Copilot license.
 5. Installed files: check that every path `src_install` uses still exists
    in the new tag. utcp: `packaging/systemd/utcp-daemon.service`,
    `README.md`, `NOTICE`, `docs/operating.md`, `../LICENSE`,
@@ -142,3 +142,11 @@ workspace `Cargo.toml` (git deps, `rust-version`, new members). It does
   sharepoint-manuals 0.1.1 (SIGPIPE; ms-graph-manuals also aws-lc-rs TLS, its
   new crates as for the others). Manifest, lint (`RedundantVersion` only) and
   `test-build.sh --test` with the verify scripts passed in `testenv-rust`.
+- 2026-12-08: utcp 0.4.2 (search across many services, issue 029), ms-graph-manuals
+  0.1.2 (OneNote tools renamed: postinst says so), google-manuals 0.1.2,
+  github-manuals 0.1.7, azdo-manuals 7.1.8: no crate changes. New package
+  dev-util/ms-workiq-manuals 0.1.0 (Microsoft 365 Copilot retrieval and meeting
+  AI insights; Elias's Copilot license arrived), crates as sharepoint-manuals
+  but memchr 2.8.3 and serde_json 1.0.154; USE flag ms-workiq-manuals on
+  dev-util/utcp, verify script, packages.json, test-build/ci-build/upgrade
+  lists.

@@ -299,7 +299,7 @@ jobs:
             x11-misc/cua-driver)
               SKILLS_FILE=".agent/skills/update-cua-driver.md"
               ;;
-            dev-util/utcp|dev-util/azdo-manuals|dev-util/github-manuals|dev-util/google-manuals|dev-util/ms-graph-manuals|dev-util/azure-manuals|dev-util/powerbi-manuals|dev-util/sharepoint-manuals)
+            dev-util/utcp|dev-util/azdo-manuals|dev-util/github-manuals|dev-util/google-manuals|dev-util/ms-graph-manuals|dev-util/azure-manuals|dev-util/powerbi-manuals|dev-util/sharepoint-manuals|dev-util/ms-workiq-manuals)
               SKILLS_FILE=".agent/skills/update-agent-misc-tools.md"
               ;;
             app-emulation/vm-memscaler)
@@ -310,7 +310,7 @@ jobs:
           if [[ "${PACKAGE}" == media-gfx/d2 || "${PACKAGE}" == media-gfx/d2-mcp ||
                 "${PACKAGE}" == x11-misc/cua-driver || "${PACKAGE}" == dev-util/utcp ||
                 "${PACKAGE}" == dev-util/azdo-manuals || "${PACKAGE}" == dev-util/github-manuals ||
-                "${PACKAGE}" == dev-util/google-manuals || "${PACKAGE}" == dev-util/ms-graph-manuals || "${PACKAGE}" == dev-util/azure-manuals || "${PACKAGE}" == dev-util/powerbi-manuals || "${PACKAGE}" == dev-util/sharepoint-manuals ||
+                "${PACKAGE}" == dev-util/google-manuals || "${PACKAGE}" == dev-util/ms-graph-manuals || "${PACKAGE}" == dev-util/azure-manuals || "${PACKAGE}" == dev-util/powerbi-manuals || "${PACKAGE}" == dev-util/sharepoint-manuals || "${PACKAGE}" == dev-util/ms-workiq-manuals ||
                 "${PACKAGE}" == app-emulation/vm-memscaler ]]; then
             [[ -f "${SKILLS_FILE}" ]] || {
               echo "::error::Required package upgrade instructions missing: ${SKILLS_FILE}"

@@ -42,6 +42,8 @@ CRATES="
 	async-trait@0.1.92
 	atomic-waker@1.1.2
 	autocfg@1.5.1
+	aws-lc-rs@1.19.0
+	aws-lc-sys@0.47.0
 	axum-core@0.3.4
 	axum-core@0.4.5
 	axum@0.6.20
@@ -71,8 +73,6 @@ CRATES="
 	cc@1.11.2
 	ccm@0.5.0
 	cfg-if@1.0.5
-	cfg_aliases@0.2.2
-	chacha20@0.10.2
 	chacha20@0.9.1
 	chacha20poly1305@0.10.1
 	chrono@0.4.45
@@ -82,6 +82,7 @@ CRATES="
 	clap_builder@4.6.7
 	clap_derive@4.6.7
 	clap_lex@1.1.1
+	cmake@0.1.58
 	cmov@0.5.4
 	colorchoice@1.0.5
 	compact_str@0.10.0
@@ -126,6 +127,7 @@ CRATES="
 	displaydoc@0.2.7
 	dotenvy@0.15.7
 	dtls@0.13.0
+	dunce@1.0.5
 	ecdsa@0.16.9
 	either@1.19.0
 	elliptic-curve@0.13.8
@@ -146,6 +148,7 @@ CRATES="
 	foldhash@0.1.5
 	form_urlencoded@1.2.2
 	fs2@0.4.3
+	fs_extra@1.3.0
 	futures-channel@0.3.34
 	futures-core@0.3.34
 	futures-executor@0.3.34
@@ -213,6 +216,7 @@ CRATES="
 	itertools@0.12.1
 	itertools@0.13.0
 	itoa@1.0.19
+	jobserver@0.1.35
 	js-sys@0.3.107
 	keyring-core@1.1.0
 	kqueue-sys@1.1.2
@@ -225,7 +229,6 @@ CRATES="
 	litemap@0.8.3
 	lock_api@0.4.14
 	log@0.4.35
-	lru-slab@0.1.3
 	lru@0.12.5
 	matchit@0.7.3
 	md-5@0.10.6
@@ -273,6 +276,7 @@ CRATES="
 	pin-utils@0.1.1
 	piper@0.2.5
 	pkcs8@0.10.2
+	pkg-config@0.3.34
 	polling@3.11.0
 	poly1305@0.8.0
 	polyval@0.6.2
@@ -286,21 +290,15 @@ CRATES="
 	prost-derive@0.12.6
 	prost-types@0.12.6
 	prost@0.12.6
-	quinn-proto@0.11.19
-	quinn-udp@0.5.16
-	quinn@0.11.12
 	quote@1.0.47
 	r-efi@5.3.0
 	r-efi@6.0.0
-	rand@0.10.3
 	rand@0.8.8
 	rand@0.9.5
 	rand_chacha@0.3.1
 	rand_chacha@0.9.0
-	rand_core@0.10.1
 	rand_core@0.6.4
 	rand_core@0.9.5
-	rand_pcg@0.10.2
 	ratatui@0.29.0
 	rcgen@0.13.2
 	redox_syscall@0.5.18
@@ -315,7 +313,6 @@ CRATES="
 	ring@0.17.14
 	rtcp@0.14.0
 	rtp@0.14.0
-	rustc-hash@2.1.3
 	rustc_version@0.4.1
 	rusticata-macros@4.1.0
 	rustix@0.38.44
@@ -380,15 +377,12 @@ CRATES="
 	tempfile@3.27.0
 	thin-vec@0.2.21
 	thiserror-impl@1.0.69
-	thiserror-impl@2.0.21
 	thiserror@1.0.69
-	thiserror@2.0.21
 	time-core@0.1.9
 	time-macros@0.2.32
 	time@0.3.55
 	tiny-keccak@2.0.2
 	tinystr@0.8.5
-	tinyvec@1.13.3
 	tokio-io-timeout@1.2.1
 	tokio-macros@2.7.2
 	tokio-rustls@0.25.0
@@ -537,7 +531,7 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="azdo-manuals azure-manuals github-manuals google-manuals ms-graph-manuals powerbi-manuals sharepoint-manuals test"
+IUSE="azdo-manuals azure-manuals github-manuals google-manuals ms-graph-manuals ms-workiq-manuals powerbi-manuals sharepoint-manuals test"
 RESTRICT="!test? ( test )"
 
 RDEPEND="
@@ -549,6 +543,7 @@ PDEPEND="
 	github-manuals? ( dev-util/github-manuals )
 	google-manuals? ( dev-util/google-manuals )
 	ms-graph-manuals? ( dev-util/ms-graph-manuals )
+	ms-workiq-manuals? ( dev-util/ms-workiq-manuals )
 	powerbi-manuals? ( dev-util/powerbi-manuals )
 	sharepoint-manuals? ( dev-util/sharepoint-manuals )
 "
@@ -610,6 +605,9 @@ pkg_postinst() {
 	fi
 	if use ms-graph-manuals; then
 		elog "To generate Microsoft Graph manuals: ms-graph-manuals generate --stage"
+	fi
+	if use ms-workiq-manuals; then
+		elog "To generate the Microsoft 365 Copilot manual: ms-workiq-manuals generate --copilot-chat --stage"
 	fi
 	if use azure-manuals; then
 		elog "To generate Azure manuals:         azure-manuals generate --stage"

@@ -474,6 +474,18 @@
     "notes": "First-party repo (Faraclas/agent-misc, sharepoint-manuals/). Intentionally excluded from scheduled auto_upgrade; after a release, trigger upgrade-ebuild.yml (workflow_dispatch) or update locally. See .agent/skills/update-agent-misc-tools.md."
   },
   {
+    "category": "dev-util",
+    "name": "ms-workiq-manuals",
+    "upstream_repo": "Faraclas/agent-misc",
+    "upstream_type": "github-release",
+    "version_pattern": "ms-workIQ-manuals-v([0-9]+\\.[0-9]+\\.[0-9]+)",
+    "build_system": "cargo",
+    "cargo_subdir": "ms-workIQ-manuals",
+    "repackage": false,
+    "auto_upgrade": false,
+    "notes": "First-party repo (Faraclas/agent-misc, ms-workIQ-manuals/; tag ms-workIQ-manuals-vX.Y.Z, binary ms-workiq-manuals). Intentionally excluded from scheduled auto_upgrade; after a release, trigger upgrade-ebuild.yml (workflow_dispatch) or update locally. See .agent/skills/update-agent-misc-tools.md."
+  },
+  {
     "category": "app-emulation",
     "name": "vm-memscaler",
     "upstream_repo": "Faraclas/adaptive-src",

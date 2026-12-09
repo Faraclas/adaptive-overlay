@@ -13,6 +13,8 @@ CRATES="
 	anstyle-query@1.1.6
 	anstyle-wincon@3.0.12
 	anstyle@1.0.15
+	aws-lc-rs@1.19.0
+	aws-lc-sys@0.47.0
 	base64@0.23.1
 	bitflags@2.13.2
 	block-buffer@0.10.4
@@ -23,6 +25,7 @@ CRATES="
 	clap_builder@4.6.10
 	clap_derive@4.6.9
 	clap_lex@1.1.2
+	cmake@0.1.58
 	colorchoice@1.0.6
 	combine@4.6.9
 	core-foundation-sys@0.8.7
@@ -31,12 +34,14 @@ CRATES="
 	crc32fast@1.5.6
 	crypto-common@0.1.7
 	digest@0.10.7
+	dunce@1.0.5
 	equivalent@1.0.3
 	errno@0.3.15
 	fastrand@2.5.0
 	find-msvc-tools@0.1.16
 	flate2@1.1.11
 	foldhash@0.2.0
+	fs_extra@1.3.0
 	generic-array@0.14.7
 	getrandom@0.2.17
 	getrandom@0.4.3
@@ -51,6 +56,7 @@ CRATES="
 	jni-sys-macros@0.4.1
 	jni-sys@0.4.1
 	jni@0.22.4
+	jobserver@0.1.35
 	libc@0.2.191
 	linux-raw-sys@0.12.1
 	log@0.4.35
@@ -60,6 +66,7 @@ CRATES="
 	once_cell_polyfill@1.70.2
 	openssl-probe@0.2.2
 	percent-encoding@2.3.2
+	pkg-config@0.3.34
 	proc-macro2@1.0.107
 	quote@1.0.47
 	r-efi@6.0.0
@@ -74,7 +81,7 @@ CRATES="
 	rustls-platform-verifier-android@0.2.0
 	rustls-platform-verifier@0.7.1
 	rustls-webpki@0.103.17
-	rustls@0.23.47
+	rustls@0.23.48
 	ryu@1.0.23
 	same-file@1.0.6
 	schannel@0.1.30
@@ -102,15 +109,14 @@ CRATES="
 	unicode-ident@1.0.27
 	unsafe-libyaml-norway@0.2.15
 	untrusted@0.9.0
-	ureq-proto@0.7.1
-	ureq@3.5.2
+	ureq-proto@0.7.2
+	ureq@3.6.0
 	utf8-zero@0.8.1
 	utf8parse@0.2.2
 	version_check@0.9.5
 	walkdir@2.5.1
 	wasi@0.11.1+wasi-snapshot-preview1
 	webpki-root-certs@1.0.12
-	webpki-roots@1.0.12
 	winapi-util@0.1.11
 	windows-link@0.101.0
 	windows-link@0.2.1
@@ -182,5 +188,7 @@ pkg_postinst() {
 	elog "    ms-graph-manuals generate --stage"
 	elog "Then configure MSGRAPH_TOKEN in ~/.config/utcp/oauth.toml, run utcp auth login MSGRAPH_TOKEN,"
 	elog "check with ms-graph-manuals search-test --staged, and promote the msgraph_* manuals."
+	elog "After upgrading ms-graph-manuals, run generate --stage again, then utcp diff and promote."
+	elog "0.1.2 renames the 14 OneNote tools with my in their names: list_my_pages is now list_pages."
 	elog "Docs: /usr/share/doc/${PF}/operating.md* and README.md*"
 }

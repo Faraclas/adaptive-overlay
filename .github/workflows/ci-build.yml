@@ -298,7 +298,7 @@ jobs:
             elif echo "${PKG_DIR}" | grep -q '^media-sound/'; then
               IMAGE="ghcr.io/faraclas/adaptive-overlay/testenv-audio:latest"
               VERIFY=""
-            elif [ "${PKG_DIR}" = "media-gfx/d2" ] || [ "${PKG_DIR}" = "media-gfx/d2-mcp" ] || [ "${PKG_DIR}" = "dev-util/gitleaks" ] || [ "${PKG_DIR}" = "dev-util/utcp" ] || [ "${PKG_DIR}" = "dev-util/azdo-manuals" ] || [ "${PKG_DIR}" = "dev-util/github-manuals" ] || [ "${PKG_DIR}" = "dev-util/google-manuals" ] || [ "${PKG_DIR}" = "dev-util/ms-graph-manuals" ] || [ "${PKG_DIR}" = "dev-util/azure-manuals" ] || [ "${PKG_DIR}" = "dev-util/powerbi-manuals" ] || [ "${PKG_DIR}" = "dev-util/sharepoint-manuals" ]; then
+            elif [ "${PKG_DIR}" = "media-gfx/d2" ] || [ "${PKG_DIR}" = "media-gfx/d2-mcp" ] || [ "${PKG_DIR}" = "dev-util/gitleaks" ] || [ "${PKG_DIR}" = "dev-util/utcp" ] || [ "${PKG_DIR}" = "dev-util/azdo-manuals" ] || [ "${PKG_DIR}" = "dev-util/github-manuals" ] || [ "${PKG_DIR}" = "dev-util/google-manuals" ] || [ "${PKG_DIR}" = "dev-util/ms-graph-manuals" ] || [ "${PKG_DIR}" = "dev-util/azure-manuals" ] || [ "${PKG_DIR}" = "dev-util/powerbi-manuals" ] || [ "${PKG_DIR}" = "dev-util/sharepoint-manuals" ] || [ "${PKG_DIR}" = "dev-util/ms-workiq-manuals" ]; then
               IMAGE="ghcr.io/faraclas/adaptive-overlay/testenv-rust:latest"
               VERIFY="containers/testenv-rust/verify-${PKG_DIR##*/}.sh"
             elif [ "${PKG_DIR}" = "app-emulation/vm-memscaler" ]; then
