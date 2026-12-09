@@ -38,7 +38,12 @@ DEPEND="
 		x11-drivers/nvidia-drivers
 	)
 "
-RDEPEND="${DEPEND}"
+RDEPEND="${DEPEND}
+	client? (
+		gnome-base/librsvg
+		gui-apps/wl-clipboard
+	)
+"
 
 pkg_setup() {
 	if use nvidia && [[ -z "${CMAKE_CUDA_ARCHITECTURES}" ]]; then
