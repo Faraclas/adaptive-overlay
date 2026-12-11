@@ -26,9 +26,12 @@ RDEPEND="
 "
 
 src_prepare() {
-	# The MCP server is a top-level "mcp_server" module in site-packages and
-	# needs the optional mcp extra; Hermes drives the harness directly.
+	# Relax exact == pins; the MCP server is a top-level "mcp_server" module
+	# in site-packages and needs the optional mcp extra (Hermes drives the
+	# harness directly).
 	sed -i \
+		-e '/^dependencies = \[/,/^\]/s/==/>=/' \
+		-e '/^\[project\.optional-dependencies\]/,/^$/d' \
 		-e '/^py-modules = \["mcp_server"\]$/d' \
 		-e '/^browser-harness-mcp = /d' \
 		pyproject.toml || die
