@@ -1,12 +1,11 @@
 # hermes-agent: a bundled left-core plugin counts as missing
 
 - Package: `app-ai/hermes-agent`
-- Patch: `files/hermes-agent-0.22.7-bundled-left-core-plugin.patch`
-  (0.23.5) and `files/hermes-agent-0.23.6-bundled-left-core-plugin.patch`
-  (0.23.6)
+- Patch: `files/hermes-agent-0.23.6-bundled-left-core-plugin.patch`
+  (0.23.6 and 1.0.0)
 - Upstream: none filed
-- Status: unfiled (checked 2026-12-04: `plugin_present()` still checks
-  only the home plugin tree in v0.23.6; upstream moved it to
+- Status: unfiled (checked 2026-12-10: `plugin_present()` still checks
+  only the home plugin tree in v1.0.0; upstream moved it to
   `hermes_cli/left_core_migration/homes.py`). The 0.23.6 patch's test
   profile sets `COPILOT_GITHUB_TOKEN`: without a token, 0.23.6 adds a
   separate "run `hermes auth add copilot`" notice

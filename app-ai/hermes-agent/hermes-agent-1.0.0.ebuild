@@ -11,8 +11,8 @@ inherit distutils-r1 systemd
 DESCRIPTION="The agent that grows with you"
 HOMEPAGE="https://github.com/NousResearch/hermes-agent"
 
-# Tag v0.23.5 commit for install-stamp.json provenance
-HERMES_COMMIT="a428f5344f777ccafe389c79d5b09384abef1437"
+# Tag v1.0.0 commit for install-stamp.json provenance
+HERMES_COMMIT="2e0157dd930767521e3f9ed1a7f61a7b59a0576d"
 # github-copilot plugin (Copilot left core in 0.22.6): the sha the core's
 # plugin-catalog/github-copilot.yaml pins. Bump together with that file.
 HERMES_COPILOT_COMMIT="f9fd3a3f3990369e7a8b01eccc7fd2eba9f10bc7"
@@ -72,6 +72,7 @@ RDEPEND="
 	dev-python/croniter[${PYTHON_USEDEP}]
 	dev-python/snowballstemmer[${PYTHON_USEDEP}]
 	dev-python/packaging[${PYTHON_USEDEP}]
+	dev-python/defusedxml[${PYTHON_USEDEP}]
 	dev-python/markdown[${PYTHON_USEDEP}]
 	dev-python/pyjwt[${PYTHON_USEDEP}]
 	dev-python/urllib3[${PYTHON_USEDEP}]
@@ -87,6 +88,7 @@ RDEPEND="
 	dev-python/ptyprocess[${PYTHON_USEDEP}]
 	dev-python/pillow[${PYTHON_USEDEP}]
 	dev-python/aiohttp[${PYTHON_USEDEP}]
+	dev-python/qrcode[${PYTHON_USEDEP}]
 	dev-python/firecrawl-anydoc[${PYTHON_USEDEP}]
 	net-libs/nodejs
 	browser? ( dev-python/browser-harness[${PYTHON_USEDEP}] )
@@ -155,15 +157,15 @@ PATCHES=(
 	# cua-driver otherwise breaks every later call until restart), and add
 	# action="release" to end this session's desktop connection cleanly, and
 	# revive a dead private (yolo/bounded) cua-driver daemon on reconnect.
-	"${FILESDIR}/${PN}-0.23.2-computer-use-release-reconnect.patch"
+	"${FILESDIR}/${PN}-0.23.6-computer-use-release-reconnect.patch"
 	# Find install-stamp.json in hermes_cli/, where python_install puts it.
 	"${FILESDIR}/${PN}-0.22.5-install-stamp-path.patch"
 	# Live catalog for a plan host (api.business.githubcopilot.com) in
 	# model.base_url instead of the static fallback list.
-	"${FILESDIR}/${PN}-0.23.2-copilot-plan-host-catalog.patch"
+	"${FILESDIR}/${PN}-1.0.0-copilot-plan-host-catalog.patch"
 	# The bundled github-copilot plugin counts as installed: no "Copilot is
 	# off" notice and no catalog fetch of a second copy on every start.
-	"${FILESDIR}/${PN}-0.22.7-bundled-left-core-plugin.patch"
+	"${FILESDIR}/${PN}-0.23.6-bundled-left-core-plugin.patch"
 )
 
 src_prepare() {
@@ -222,7 +224,7 @@ python_test() {
 python_install() {
 	distutils-r1_python_install
 
-	python_domodule skills optional-skills plugins locales optional-mcps
+	python_domodule skills optional-skills plugins locales
 
 	if use copilot; then
 		# Next to core's own providers, where provider discovery loads it for
