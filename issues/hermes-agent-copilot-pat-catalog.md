@@ -7,18 +7,18 @@
   plugin pin of 0.23.4 and later includes the fix.
   The core patch (`hermes-agent-copilot-pat-discovery.patch`) went with
   the 0.22.5 ebuild (removed 2026-11-08).
-- Upstream: PRs https://github.com/NousResearch/hermes-agent/pull/51411
-  and https://github.com/NousResearch/hermes-agent/pull/32723 (both closed
+- Upstream: PRs <https://github.com/NousResearch/hermes-agent/pull/51411>
+  and <https://github.com/NousResearch/hermes-agent/pull/32723> (both closed
   unmerged 2026-10-26); bug 1:
-  https://github.com/NousResearch/hermes-labs-plugins/issues/63, fix PR
-  https://github.com/NousResearch/hermes-labs-plugins/pull/69 and
-  follow-up PR https://github.com/NousResearch/hermes-labs-plugins/pull/88
+  <https://github.com/NousResearch/hermes-labs-plugins/issues/63>, fix PR
+  <https://github.com/NousResearch/hermes-labs-plugins/pull/69> and
+  follow-up PR <https://github.com/NousResearch/hermes-labs-plugins/pull/88>
   (both closed unmerged). Fixed in the plugin by commit `244d3f9`
   (catalog request, client and image headers; skips the token exchange
   for PATs). Related, OAuth logins only (not our PAT):
-  https://github.com/NousResearch/hermes-labs-plugins/pull/77 (draft),
-  core PR https://github.com/NousResearch/hermes-agent/pull/154360.
-- Status: resolved (v0.23.4; checked 2026-12-04: v0.23.6 still pins
+  <https://github.com/NousResearch/hermes-labs-plugins/pull/77> (draft),
+  core PR <https://github.com/NousResearch/hermes-agent/pull/154360>.
+- Status: resolved (v0.23.4; checked 2026-12-10: v1.0.0 still pins
   `f9fd3a3`, whose `copilot_request_headers()` selects the integration ID
   from the token; #63 is closed)
 - Drop when: done; the patch was deleted on 2026-11-29. Keep this file
@@ -40,9 +40,9 @@ Two bugs with a fine-grained Copilot PAT (`github_pat_*`):
 - #51411 (catalog and inference identity, PAT transport) and #32723
   (secret-store token discovery) were closed unmerged on 2026-10-26.
   Copilot left core in
-  https://github.com/NousResearch/hermes-agent/pull/144788 (merge
+  <https://github.com/NousResearch/hermes-agent/pull/144788> (merge
   `0591b66`, after v0.22.5) and is now the `github-copilot` plugin in
-  https://github.com/NousResearch/hermes-labs-plugins ("built by Nous, not
+  <https://github.com/NousResearch/hermes-labs-plugins> ("built by Nous, not
   supported"). The maintainer invited #51411's author to send the identity
   work there.
 - Plugin state at `346cfe9`:

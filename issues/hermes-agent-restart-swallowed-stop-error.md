@@ -2,10 +2,10 @@
 
 - Package: `app-ai/hermes-agent`
 - Patch: none
-- Upstream: https://github.com/NousResearch/hermes-agent/issues/158360
+- Upstream: <https://github.com/NousResearch/hermes-agent/issues/158360>
   (ours: #159067, a duplicate), fix PR
-  https://github.com/NousResearch/hermes-agent/pull/158399
-- Status: resolved (v0.23.5; checked 2026-12-04: the v0.23.6 tag retains
+  <https://github.com/NousResearch/hermes-agent/pull/158399>
+- Status: resolved (v0.23.5; checked 2026-12-10: the v1.0.0 tag retains
   `disarm_after_teardown()` in `gateway/run_shutdown.py`)
 - Drop when: Panther and Tomcat both run a 0.23.5 or later gateway. The
   upgrade from 0.23.4 still needs a service-manager restart, because the
@@ -73,7 +73,8 @@ The `pkg_postinst` message of 0.23.4 and 0.23.5 says this.
   in-place `git rebase` upgrades. Triage labelled it P2 and pointed to
   #158360 / #158399. We commented with the confirmed `ImportError` and
   agreed to close ours as a duplicate. #158399 is open, not reviewed.
-- 2026-11-25: #158399 merged into `main` (`fa4ed19da3468434d00d4bbc216f0790d57ea40c`),
+- 2026-11-25: #158399 merged into `main`
+  (`fa4ed19da3468434d00d4bbc216f0790d57ea40c`),
   and both #158360 and #159067 were closed as fixed. It replaces
   `try/finally: _watchdog_done.set()` with `disarm_after_teardown()` (logs
   a failed or cancelled stop and keeps the watchdog armed to exit `1` on

@@ -224,7 +224,7 @@ python_test() {
 python_install() {
 	distutils-r1_python_install
 
-	python_domodule skills optional-skills plugins locales optional-mcps
+	python_domodule skills optional-skills plugins locales
 
 	if use copilot; then
 		# Next to core's own providers, where provider discovery loads it for

@@ -3,13 +3,14 @@ List the live catalog for a plan host in model.base_url.
 A bare https:// root of a host the configured provider's profile claims
 (providers.profile_for_host; the github-copilot plugin claims
 githubcopilot.com, so api.business.githubcopilot.com is covered) is the
-provider's own endpoint, not a relay. Backport of
-NousResearch/hermes-agent#142481 (head a9ed776), context rebased onto v1.0.0.
+provider's own endpoint, not a relay, unless the profile opts into
+relay_aware_catalog. Backport of NousResearch/hermes-agent#142481
+(head c3b9a046), onto v1.0.0.
 Tracking: issues/hermes-agent-copilot-business-catalog.md
 
-diff -ruN a/hermes_cli/models.py b/hermes_cli/models.py
---- a/hermes_cli/models.py	2026-11-19 13:27:44.318383806 -0500
-+++ b/hermes_cli/models.py	2026-11-19 13:27:44.321045787 -0500
+diff --git a/hermes_cli/models.py b/hermes_cli/models.py
+--- a/hermes_cli/models.py
++++ b/hermes_cli/models.py
 @@ -29,7 +29,7 @@
  
  from agent.proxy_bypass import is_loopback_host
@@ -19,19 +20,44 @@ diff -ruN a/hermes_cli/models.py b/hermes_cli/models.py
  from hermes_cli.urllib_security import open_credentialed_url
  from hermes_cli.version_info import hermes_user_agent
  from hermes_cli.models_catalog_static import (
-@@ -1666,7 +1666,7 @@
+@@ -1648,25 +1648,25 @@ def _configured_relay_base_url(provider: str, *, respect_opt_in: bool = True) ->
+     base_url = str(model_cfg.get("base_url") or "").strip().rstrip("/")
+     if not base_url:
+         return ""
+-    # A base_url equal to the provider's own endpoint (the profile's or the registry row's: TokenHub's
+-    # profile leaves it empty; OpenRouter has no registry row) is not a relay: setup persists
+-    # canonical URLs, and OAuth providers (Codex) need native discovery.
++    # Not a relay: the provider's own endpoint (the profile's or the registry row's: TokenHub's profile leaves it
++    # empty; OpenRouter has no registry row) or, unless the profile opts in, the bare HTTPS root of a host it claims
++    # (raw URL: a stripped ``//`` looks bare). Setup persists canonical URLs; Codex (OAuth) needs native discovery.
+     try:
+         from hermes_cli.auth import PROVIDER_REGISTRY
+         from providers import get_provider_profile
+ 
+         profile = get_provider_profile(normalized)
+         # Its own catalog source handles model.base_url; own profile only (a providers: entry resolves to custom's).
+-        if respect_opt_in and (normalized in _RELAY_AWARE_CATALOG_FETCHERS or (
+-                normalized in (getattr(profile, "name", None), *(getattr(profile, "aliases", ()) or ()))
+-                and getattr(profile, "relay_aware_catalog", False))):
+-            return ""
++        opted_in = normalized in _RELAY_AWARE_CATALOG_FETCHERS or (
++            normalized in (getattr(profile, "name", None), *(getattr(profile, "aliases", ()) or ()))
++            and getattr(profile, "relay_aware_catalog", False))
+         profile_url = getattr(profile, "base_url", "")
+         registry_url = getattr(PROVIDER_REGISTRY.get(normalized), "inference_base_url", "")
          canonical = {normalize_route_base_url(u) for u in (profile_url, registry_url) if u}
++        own = (respect_opt_in and opted_in) or (not opted_in and is_claimed_root_route(profile, model_cfg.get("base_url")))
      except Exception:
          return base_url  # lookup failed: stay a relay, never widening where credentials go
 -    return "" if normalize_route_base_url(base_url) in canonical else base_url
-+    return "" if is_claimed_root_route(profile, model_cfg.get("base_url")) or normalize_route_base_url(base_url) in canonical else base_url
++    return "" if own or normalize_route_base_url(base_url) in canonical else base_url
  
  
  def _relay_model_catalog(normalized: str, relay: str) -> Optional[list[str]]:
-diff -ruN a/hermes_cli/route_identity.py b/hermes_cli/route_identity.py
---- a/hermes_cli/route_identity.py	2026-11-19 13:27:44.318421106 -0500
-+++ b/hermes_cli/route_identity.py	2026-11-19 13:27:44.319638526 -0500
-@@ -50,6 +50,36 @@
+diff --git a/hermes_cli/route_identity.py b/hermes_cli/route_identity.py
+--- a/hermes_cli/route_identity.py
++++ b/hermes_cli/route_identity.py
+@@ -50,6 +50,36 @@ def normalize_route_base_url(base_url: Any) -> str:
      return normalized
  
  
@@ -68,10 +94,11 @@ diff -ruN a/hermes_cli/route_identity.py b/hermes_cli/route_identity.py
  def provider_owns_route(provider: Any, base_url: Any, config: Any = None) -> Optional[bool]:
      """Whether ``model.base_url`` is *provider*'s own endpoint.
  
-diff -ruN a/tests/hermes_cli/test_models_claimed_host_route.py b/tests/hermes_cli/test_models_claimed_host_route.py
---- a/tests/hermes_cli/test_models_claimed_host_route.py	1969-12-31 19:00:00.000000000 -0500
-+++ b/tests/hermes_cli/test_models_claimed_host_route.py	2026-11-19 13:27:44.319689636 -0500
-@@ -0,0 +1,105 @@
+diff --git a/tests/hermes_cli/test_models_claimed_host_route.py b/tests/hermes_cli/test_models_claimed_host_route.py
+new file mode 100644
+--- /dev/null
++++ b/tests/hermes_cli/test_models_claimed_host_route.py
+@@ -0,0 +1,121 @@
 +"""A ``model.base_url`` that is the bare root of a host the configured provider claims is that
 +provider's own endpoint, not a relay, so live model discovery runs for it."""
 +
@@ -176,4 +203,20 @@ diff -ruN a/tests/hermes_cli/test_models_claimed_host_route.py b/tests/hermes_cl
 +
 +def test_the_profiles_own_endpoint_is_still_not_a_relay(catalog_calls):
 +    assert _discover("https://api.claimed-host.test/v1") == ["native-model"]
++    assert catalog_calls == [("native", None)]
++
++
++@pytest.mark.parametrize("listed", [["native-model"], None])
++def test_a_profile_that_opts_in_decides_for_its_claimed_root(listed, catalog_calls, monkeypatch):
++    """Its catalog source runs; where it declines, core does not fetch the root with the credential."""
++    def opted_in_catalog(force_refresh):
++        catalog_calls.append(("native", None))
++        return listed
++
++    providers.register_provider(_ClaimingProfile(
++        catalog_calls, name=CLAIMING, base_url="https://api.claimed-host.test/v1", hostnames=("claimed-host.test",),
++        picker_catalog=opted_in_catalog, static_models=("curated-model",), relay_aware_catalog=True,
++    ))
++    monkeypatch.setattr(models, "_api_key_credentials", lambda name: ("test-key", "https://api.claimed-host.test/v1"))
++    assert _discover("https://api.enterprise.claimed-host.test") == (listed or ["curated-model"])
 +    assert catalog_calls == [("native", None)]
