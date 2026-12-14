@@ -5,7 +5,7 @@
 - Upstream: <https://github.com/NousResearch/hermes-agent/issues/158360>
   (ours: #159067, a duplicate), fix PR
   <https://github.com/NousResearch/hermes-agent/pull/158399>
-- Status: resolved (v0.23.5; checked 2026-12-10: the v1.0.0 tag retains
+- Status: resolved (v0.23.5; checked 2026-12-13: the v1.0.3 tag retains
   `disarm_after_teardown()` in `gateway/run_shutdown.py`)
 - Drop when: Panther and Tomcat both run a 0.23.5 or later gateway. The
   upgrade from 0.23.4 still needs a service-manager restart, because the

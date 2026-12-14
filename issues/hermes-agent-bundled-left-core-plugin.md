@@ -2,10 +2,10 @@
 
 - Package: `app-ai/hermes-agent`
 - Patch: `files/hermes-agent-0.23.6-bundled-left-core-plugin.patch`
-  (0.23.6 and 1.0.0)
+  (1.0.0 and 1.0.3)
 - Upstream: none filed
-- Status: unfiled (checked 2026-12-10: `plugin_present()` still checks
-  only the home plugin tree in v1.0.0; upstream moved it to
+- Status: unfiled (checked 2026-12-13: `plugin_present()` still checks
+  only the home plugin tree in v1.0.3; upstream moved it to
   `hermes_cli/left_core_migration/homes.py`). The 0.23.6 patch's test
   profile sets `COPILOT_GITHUB_TOKEN`: without a token, 0.23.6 adds a
   separate "run `hermes auth add copilot`" notice

@@ -11,11 +11,11 @@ inherit distutils-r1 systemd
 DESCRIPTION="The agent that grows with you"
 HOMEPAGE="https://github.com/NousResearch/hermes-agent"
 
-# Tag v0.23.6 commit for install-stamp.json provenance
-HERMES_COMMIT="a6d60eda2aa6d0bf59189a79647ca8e35600a141"
+# Tag v1.0.3 commit for install-stamp.json provenance
+HERMES_COMMIT="0d1146454c1f98757ec420f14ab480c29dc8367e"
 # github-copilot plugin (Copilot left core in 0.22.6): the sha the core's
 # plugin-catalog/github-copilot.yaml pins. Bump together with that file.
-HERMES_COPILOT_COMMIT="f9fd3a3f3990369e7a8b01eccc7fd2eba9f10bc7"
+HERMES_COPILOT_COMMIT="49f0c0fa124107ab6e672dfe187ddd669f648bd6"
 HERMES_COPILOT_S="${WORKDIR}/hermes-labs-plugins-${HERMES_COPILOT_COMMIT}/github-copilot"
 # Pinned pnpm version from pm/lock.json for building ui-tui and web frontends.
 HERMES_PNPM_PV="12.15.0"
@@ -72,6 +72,7 @@ RDEPEND="
 	dev-python/croniter[${PYTHON_USEDEP}]
 	dev-python/snowballstemmer[${PYTHON_USEDEP}]
 	dev-python/packaging[${PYTHON_USEDEP}]
+	dev-python/defusedxml[${PYTHON_USEDEP}]
 	dev-python/markdown[${PYTHON_USEDEP}]
 	dev-python/pyjwt[${PYTHON_USEDEP}]
 	dev-python/urllib3[${PYTHON_USEDEP}]
@@ -161,7 +162,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-0.22.5-install-stamp-path.patch"
 	# Live catalog for a plan host (api.business.githubcopilot.com) in
 	# model.base_url instead of the static fallback list.
-	"${FILESDIR}/${PN}-0.23.2-copilot-plan-host-catalog.patch"
+	"${FILESDIR}/${PN}-1.0.3-copilot-plan-host-catalog.patch"
 	# The bundled github-copilot plugin counts as installed: no "Copilot is
 	# off" notice and no catalog fetch of a second copy on every start.
 	"${FILESDIR}/${PN}-0.23.6-bundled-left-core-plugin.patch"
@@ -223,7 +224,7 @@ python_test() {
 python_install() {
 	distutils-r1_python_install
 
-	python_domodule skills optional-skills plugins locales optional-mcps
+	python_domodule skills optional-skills plugins locales
 
 	if use copilot; then
 		# Next to core's own providers, where provider discovery loads it for
