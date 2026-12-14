@@ -11,11 +11,11 @@ inherit distutils-r1 systemd
 DESCRIPTION="The agent that grows with you"
 HOMEPAGE="https://github.com/NousResearch/hermes-agent"
 
-# Tag v1.0.0 commit for install-stamp.json provenance
-HERMES_COMMIT="2e0157dd930767521e3f9ed1a7f61a7b59a0576d"
+# Tag v1.0.4 commit for install-stamp.json provenance
+HERMES_COMMIT="3158e0779add50282a6fa69e16e4eb2a26a9a623"
 # github-copilot plugin (Copilot left core in 0.22.6): the sha the core's
 # plugin-catalog/github-copilot.yaml pins. Bump together with that file.
-HERMES_COPILOT_COMMIT="f9fd3a3f3990369e7a8b01eccc7fd2eba9f10bc7"
+HERMES_COPILOT_COMMIT="49f0c0fa124107ab6e672dfe187ddd669f648bd6"
 HERMES_COPILOT_S="${WORKDIR}/hermes-labs-plugins-${HERMES_COPILOT_COMMIT}/github-copilot"
 # Pinned pnpm version from pm/lock.json for building ui-tui and web frontends.
 HERMES_PNPM_PV="12.15.0"
@@ -162,7 +162,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-0.22.5-install-stamp-path.patch"
 	# Live catalog for a plan host (api.business.githubcopilot.com) in
 	# model.base_url instead of the static fallback list.
-	"${FILESDIR}/${PN}-1.0.0-copilot-plan-host-catalog.patch"
+	"${FILESDIR}/${PN}-1.0.3-copilot-plan-host-catalog.patch"
 	# The bundled github-copilot plugin counts as installed: no "Copilot is
 	# off" notice and no catalog fetch of a second copy on every start.
 	"${FILESDIR}/${PN}-0.23.6-bundled-left-core-plugin.patch"
