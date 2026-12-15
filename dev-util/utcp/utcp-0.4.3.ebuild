@@ -531,7 +531,7 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="azdo-manuals azure-manuals github-manuals google-manuals ms-graph-manuals powerbi-manuals sharepoint-manuals test"
+IUSE="azdo-manuals azure-manuals github-manuals google-manuals ms-graph-manuals ms-workiq-manuals powerbi-manuals sharepoint-manuals test"
 RESTRICT="!test? ( test )"
 
 RDEPEND="
@@ -543,6 +543,7 @@ PDEPEND="
 	github-manuals? ( dev-util/github-manuals )
 	google-manuals? ( dev-util/google-manuals )
 	ms-graph-manuals? ( dev-util/ms-graph-manuals )
+	ms-workiq-manuals? ( dev-util/ms-workiq-manuals )
 	powerbi-manuals? ( dev-util/powerbi-manuals )
 	sharepoint-manuals? ( dev-util/sharepoint-manuals )
 "
@@ -604,6 +605,9 @@ pkg_postinst() {
 	fi
 	if use ms-graph-manuals; then
 		elog "To generate Microsoft Graph manuals: ms-graph-manuals generate --stage"
+	fi
+	if use ms-workiq-manuals; then
+		elog "To generate the Microsoft 365 Copilot manual: ms-workiq-manuals generate --copilot-chat --stage"
 	fi
 	if use azure-manuals; then
 		elog "To generate Azure manuals:         azure-manuals generate --stage"
