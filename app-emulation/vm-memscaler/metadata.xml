@@ -8,6 +8,10 @@
     pressure awareness, and virtio-balloon / virtio-mem backend support.
   </longdescription>
   <use>
+    <flag name="tray">
+      Build and install the vm-memscaler-tray StatusNotifierItem system tray
+      indicator and user systemd unit (pure Rust over session D-Bus)
+    </flag>
     <flag name="virtio-mem">
       Enable the optional virtio-mem hotplug backend (virsh update-memory-device),
       pull libvirt[qemu] and QEMU runtime dependencies, and check host kernel options

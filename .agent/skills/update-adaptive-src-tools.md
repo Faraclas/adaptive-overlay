@@ -24,22 +24,25 @@ publish/commit anything without authorization.
    `RUST_MIN_VER`. Otherwise regenerate `CRATES` from `vm-memscaler/Cargo.lock` (see the
    Python snippet in `.agent/skills/update-cua-driver.md` step 2) and extend `LICENSE` with
    any new crates.io SPDX licenses.
-2. Verify `USE="virtio-mem"` wiring:
-   - `IUSE="test virtio-mem"` stays default off.
-   - `src_configure` passes `$(usev virtio-mem)` via `myfeatures` to `cargo_src_configure`.
+2. Verify `USE="tray"` and `USE="virtio-mem"` wiring:
+   - `IUSE="test tray virtio-mem"` stays default off.
+   - `src_configure` passes `$(usev tray)` and `$(usev virtio-mem)` via `myfeatures` to
+     `cargo_src_configure`.
    - `pkg_setup` runs non-fatal `linux-info_pkg_setup` (`~KVM`, `~TMPFS`, `~HUGETLBFS`,
      `~VFIO_PCI`) only when `use virtio-mem`.
 3. Check installed paths in `src_install`:
    - Binary `/usr/bin/vm-memscaler`
    - Systemd unit `packaging/systemd/vm-memscaler.service`
+   - Optional tray binary `/usr/bin/vm-memscaler-tray` and user unit
+     `packaging/systemd/vm-memscaler-tray.service` (when `USE="tray"`)
    - Default config `packaging/vm-memscaler.toml` -> `/etc/vm-memscaler.toml`
    - Docs: `README.md`, `LICENSE`, `docs/theory_of_operation.md`, `docs/assets/*`
      (uncompressed via `docompress -x`), `examples/workstations.toml` (uncompressed).
 4. Run `scripts/manifest.sh app-emulation/vm-memscaler`,
-   `scripts/lint.sh app-emulation/vm-memscaler`, and verify both USE modes with
+   `scripts/lint.sh app-emulation/vm-memscaler`, and verify USE modes with
    `containers/testenv-rust/verify-vm-memscaler.sh`:
-   - CI builds and verifies `app-emulation/vm-memscaler` with `use_flags: "virtio-mem"` in
-     `.github/workflows/ci-build.yml` (`virtio-mem=enabled`).
-   - Local verification tests both `USE="virtio-mem"` (`scripts/test-build.sh` with
-     `USE="virtio-mem"`) and default `-virtio-mem`, plus `USE="test"` unit tests.
+   - CI builds and verifies `app-emulation/vm-memscaler` with
+     `use_flags: "tray virtio-mem"` in `.github/workflows/ci-build.yml`.
+   - Local verification tests `USE="tray virtio-mem"` and default `-tray -virtio-mem`,
+     plus `USE="test"` unit tests.
 5. Ensure `metadata/md5-cache` is updated when keeping up to two versions.

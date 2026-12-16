@@ -105,6 +105,23 @@ unit_candidates = [
 require(any(p.is_file() for p in unit_candidates),
         f"Missing systemd unit in {unit_candidates}")
 
+tray_binary = image / "usr/bin/vm-memscaler-tray"
+tray_unit_candidates = [
+    image / "usr/lib/systemd/user/vm-memscaler-tray.service",
+    image / "lib/systemd/user/vm-memscaler-tray.service",
+]
+if tray_binary.exists():
+    require(os.access(tray_binary, os.X_OK), f"Tray binary not executable: {tray_binary}")
+    tray_ver = run([str(tray_binary), "--version"]).strip()
+    require(tray_ver == f"vm-memscaler-tray {version}",
+            f"Unexpected vm-memscaler-tray --version output: {tray_ver!r}")
+    tray_ldd = run(["ldd", str(tray_binary)])
+    for forbidden in ("libssl", "libcrypto", "libvirt"):
+        require(forbidden not in tray_ldd,
+                f"Unexpected {forbidden} linkage in vm-memscaler-tray:\n{tray_ldd}")
+    require(any(p.is_file() for p in tray_unit_candidates),
+            f"Missing tray user systemd unit in {tray_unit_candidates}")
+
 doc_dir = image / f"usr/share/doc/{package}"
 require(any(doc_dir.glob("README.md*")), f"Missing README.md in {doc_dir}")
 require(any(doc_dir.glob("LICENSE*")), f"Missing LICENSE in {doc_dir}")

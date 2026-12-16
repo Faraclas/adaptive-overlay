@@ -304,7 +304,7 @@ jobs:
             elif [ "${PKG_DIR}" = "app-emulation/vm-memscaler" ]; then
               IMAGE="ghcr.io/faraclas/adaptive-overlay/testenv-rust:latest"
               VERIFY="containers/testenv-rust/verify-vm-memscaler.sh"
-              USE_FLAGS="virtio-mem"
+              USE_FLAGS="tray virtio-mem"
             elif echo "${PKG_DIR}" | grep -qE '^app-misc/ai-voice-server'; then
               IMAGE="ghcr.io/faraclas/adaptive-overlay/testenv-rust:latest"
               VERIFY=""
