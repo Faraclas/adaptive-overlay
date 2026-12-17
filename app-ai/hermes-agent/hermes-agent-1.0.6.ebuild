@@ -11,8 +11,8 @@ inherit distutils-r1 systemd
 DESCRIPTION="The agent that grows with you"
 HOMEPAGE="https://github.com/NousResearch/hermes-agent"
 
-# Tag v1.0.3 commit for install-stamp.json provenance
-HERMES_COMMIT="0d1146454c1f98757ec420f14ab480c29dc8367e"
+# Tag v1.0.6 commit for install-stamp.json provenance
+HERMES_COMMIT="bfc3c81caa2837c53baa6930c3c9a458b1c0acc0"
 # github-copilot plugin (Copilot left core in 0.22.6): the sha the core's
 # plugin-catalog/github-copilot.yaml pins. Bump together with that file.
 HERMES_COPILOT_COMMIT="49f0c0fa124107ab6e672dfe187ddd669f648bd6"
