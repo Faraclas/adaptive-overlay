@@ -6,9 +6,10 @@ EAPI=8
 DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=maturin
 PYTHON_COMPAT=( python3_{11..14} )
+RUST_MIN_VER="1.88.0"
 
 CRATES="
-	ahash@0.8.12
+	ahash@0.8.17
 	aho-corasick@1.1.5
 	anes@0.1.6
 	anstyle@1.0.14
@@ -18,7 +19,6 @@ CRATES="
 	bit-set@0.8.0
 	bit-vec@0.8.0
 	bitflags@2.13.1
-	bitvec@1.1.1
 	bumpalo@3.20.3
 	cast@0.3.0
 	cc@1.4.4
@@ -45,7 +45,7 @@ CRATES="
 	fastrand@2.5.0
 	find-msvc-tools@0.1.11
 	fnv@1.0.7
-	funty@2.0.0
+	foldhash@0.2.0
 	futures-core@0.3.34
 	futures-task@0.3.34
 	futures-util@0.3.34
@@ -82,16 +82,15 @@ CRATES="
 	ppv-lite86@0.2.21
 	proc-macro2@1.0.107
 	proptest@1.11.0
-	pyo3-build-config@0.29.2
-	pyo3-ffi@0.29.2
-	pyo3-macros-backend@0.29.2
-	pyo3-macros@0.29.2
-	pyo3@0.29.2
+	pyo3-build-config@0.30.1
+	pyo3-ffi@0.30.1
+	pyo3-macros-backend@0.30.1
+	pyo3-macros@0.30.1
+	pyo3@0.30.1
 	quick-error@1.2.3
 	quote@1.0.47
 	r-efi@5.3.0
 	r-efi@6.0.0
-	radium@0.7.0
 	rand@0.9.5
 	rand_chacha@0.9.0
 	rand_core@0.9.5
@@ -108,14 +107,13 @@ CRATES="
 	serde@1.0.229
 	serde_core@1.0.229
 	serde_derive@1.0.229
-	serde_json@1.0.151
+	serde_json@1.0.154
 	shlex@2.0.1
 	slab@0.4.12
 	smallvec@1.15.2
 	statrs@0.18.0
 	syn@2.0.119
 	syn@3.0.3
-	tap@1.0.1
 	target-lexicon@0.13.5
 	tempfile@3.27.0
 	tinytemplate@1.2.1
@@ -134,7 +132,6 @@ CRATES="
 	windows-link@0.2.1
 	windows-sys@0.61.2
 	wit-bindgen@0.57.1
-	wyz@0.5.1
 	zerocopy-derive@0.8.56
 	zerocopy@0.8.56
 	zmij@1.0.23
