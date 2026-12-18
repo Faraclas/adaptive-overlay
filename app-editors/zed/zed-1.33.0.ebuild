@@ -8,18 +8,31 @@ CRATES="
 declare -A GIT_CRATES=(
 	[alacritty_terminal]='https://github.com/zed-industries/alacritty;4c129667ce56611becdc82de6e28218c80e2e88f;alacritty-%commit%/alacritty_terminal'
 	[async-pipe]='https://github.com/zed-industries/async-pipe-rs;82d00a04211cf4e1236029aa03e6b6ce2a74c553;async-pipe-rs-%commit%'
-	[async-tar]='https://github.com/zed-industries/async-tar;bd3ad6f89df9a9da7a8535958756d6bf465936a0;async-tar-%commit%'
 	[async-process]='https://github.com/zed-industries/async-process;0b6d6713570af61806e1e5cb40e0f757cb93fd9d;async-process-%commit%'
-	[async-task]='https://github.com/smol-rs/async-task;41fd3359c75e221bd8b187a8ee361aa309c1714c;async-task-%commit%'
+	[bench_metrics]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/bench_metrics'
 	[calloop]='https://github.com/zed-industries/calloop;3759371fee14c40066d64777e2a36b6ffcc22590;calloop-%commit%'
 	[candle-core]='https://github.com/zed-industries/candle;724d75eb3deebefe83f2a7381a45d4fac6eda383;candle-%commit%/candle-core'
 	[candle-nn]='https://github.com/zed-industries/candle;724d75eb3deebefe83f2a7381a45d4fac6eda383;candle-%commit%/candle-nn'
 	[candle-onnx]='https://github.com/zed-industries/candle;724d75eb3deebefe83f2a7381a45d4fac6eda383;candle-%commit%/candle-onnx'
-	[cpal]='https://github.com/RustAudio/cpal;e1612d5d98152f8dc2a62e1b51ef7cbf4f7f26b7;cpal-%commit%'
 	[crash-context]='https://github.com/rust-minidump/minidump-writer;911b04e09b79b736cc15cbe712e83e2d3f348bb9;minidump-writer-%commit%/crates/crash-context'
 	[dap-types]='https://github.com/zed-industries/dap-types;1b461b310481d01e02b2603c16d7144b926339f8;dap-types-%commit%/dap-types'
+	[derive_refineable]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/refineable/derive_refineable'
 	[gh-workflow-macros]='https://github.com/zed-industries/gh-workflow;37f3c0575d379c218a9c455ee67585184e40d43f;gh-workflow-%commit%/crates/gh-workflow-macros'
 	[gh-workflow]='https://github.com/zed-industries/gh-workflow;37f3c0575d379c218a9c455ee67585184e40d43f;gh-workflow-%commit%/crates/gh-workflow'
+	[gpui]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui'
+	[gpui_apple]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_apple'
+	[gpui_d3d11]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_d3d11'
+	[gpui_ios]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_ios'
+	[gpui_linux]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_linux'
+	[gpui_macos]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_macos'
+	[gpui_macros]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_macros'
+	[gpui_platform]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_platform'
+	[gpui_shared_string]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_shared_string'
+	[gpui_util]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_util'
+	[gpui_web]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_web'
+	[gpui_wgpu]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_wgpu'
+	[gpui_windows]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/gpui_windows'
+	[http_client]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/http_client'
 	[khronos-egl]='https://github.com/zed-industries/khronos-egl;42214b36347b108fd9630ca6254b96dde59e04fe;khronos-egl-%commit%'
 	[libwebrtc]='https://github.com/zed-industries/livekit-rust-sdks;fbda05eb278b4a7c5be8fc9b2a92e9b62e732236;livekit-rust-sdks-%commit%/libwebrtc'
 	[livekit-api]='https://github.com/zed-industries/livekit-rust-sdks;fbda05eb278b4a7c5be8fc9b2a92e9b62e732236;livekit-rust-sdks-%commit%/livekit-api'
@@ -27,56 +40,54 @@ declare -A GIT_CRATES=(
 	[livekit-runtime]='https://github.com/zed-industries/livekit-rust-sdks;fbda05eb278b4a7c5be8fc9b2a92e9b62e732236;livekit-rust-sdks-%commit%/livekit-runtime'
 	[livekit]='https://github.com/zed-industries/livekit-rust-sdks;fbda05eb278b4a7c5be8fc9b2a92e9b62e732236;livekit-rust-sdks-%commit%/livekit'
 	[lsp-types]='https://github.com/zed-industries/lsp-types;82d7fc66ebdfabcfeb26ba16bbed9f3d26211fc3;lsp-types-%commit%'
-	[naga]='https://github.com/gfx-rs/wgpu;cddb2f5d80dc0009b2ef6767635140cacf90a007;wgpu-%commit%/naga'
+	[naga]='https://github.com/gfx-rs/wgpu;40f4aac8ab1a6c7830f869a4eefd643322a897d5;wgpu-%commit%/naga'
 	[notify-types]='https://github.com/zed-industries/notify;d842f16b2716bd60f09caf3ae3a894237ab38f54;notify-%commit%/notify-types'
 	[notify]='https://github.com/zed-industries/notify;d842f16b2716bd60f09caf3ae3a894237ab38f54;notify-%commit%/notify'
 	[nvim-rs]='https://github.com/KillTheMule/nvim-rs;764dd270c642f77f10f3e19d05cc178a6cbe69f3;nvim-rs-%commit%'
-	[oo7]='https://github.com/zed-industries/oo7;731c1215edb6905876c6137ab300428c7b8d7c13;oo7-%commit%/client'
-	[pet-conda]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-conda'
-	[pet-core]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-core'
-	[pet-env-var-path]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-env-var-path'
-	[pet-fs]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-fs'
-	[pet-global-virtualenvs]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-global-virtualenvs'
-	[pet-hatch]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-hatch'
-	[pet-homebrew]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-homebrew'
-	[pet-jsonrpc]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-jsonrpc'
-	[pet-linux-global-python]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-linux-global-python'
-	[pet-mac-commandlinetools]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-mac-commandlinetools'
-	[pet-mac-python-org]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-mac-python-org'
-	[pet-mac-xcode]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-mac-xcode'
-	[pet-pipenv]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-pipenv'
-	[pet-pixi]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-pixi'
-	[pet-poetry]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-poetry'
-	[pet-pyenv]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-pyenv'
-	[pet-python-utils]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-python-utils'
-	[pet-reporter]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-reporter'
-	[pet-telemetry]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-telemetry'
-	[pet-uv]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-uv'
-	[pet-venv]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-venv'
-	[pet-virtualenv]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-virtualenv'
-	[pet-virtualenvwrapper]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-virtualenvwrapper'
-	[pet-windows-registry]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-windows-registry'
-	[pet-windows-store]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-windows-store'
-	[pet-winpython]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet-winpython'
-	[pet]='https://github.com/zed-industries/python-environment-tools;5aad7164bfc2a58977b103c8ef8fdd7302ed2e9f;python-environment-tools-%commit%/crates/pet'
+	[pet-conda]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-conda'
+	[pet-core]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-core'
+	[pet-env-var-path]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-env-var-path'
+	[pet-fs]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-fs'
+	[pet-global-virtualenvs]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-global-virtualenvs'
+	[pet-hatch]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-hatch'
+	[pet-homebrew]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-homebrew'
+	[pet-jsonrpc]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-jsonrpc'
+	[pet-linux-global-python]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-linux-global-python'
+	[pet-mac-commandlinetools]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-mac-commandlinetools'
+	[pet-mac-python-org]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-mac-python-org'
+	[pet-mac-xcode]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-mac-xcode'
+	[pet-pipenv]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-pipenv'
+	[pet-pixi]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-pixi'
+	[pet-poetry]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-poetry'
+	[pet-pyenv]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-pyenv'
+	[pet-python-utils]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-python-utils'
+	[pet-reporter]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-reporter'
+	[pet-telemetry]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-telemetry'
+	[pet-uv]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-uv'
+	[pet-venv]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-venv'
+	[pet-virtualenv]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-virtualenv'
+	[pet-virtualenvwrapper]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-virtualenvwrapper'
+	[pet-windows-registry]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-windows-registry'
+	[pet-windows-store]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-windows-store'
+	[pet-winpython]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet-winpython'
+	[pet]='https://github.com/microsoft/python-environment-tools;ecd5ad65a8bc397fcb9181036eb800fbfc9d6a7f;python-environment-tools-%commit%/crates/pet'
 	[merman]='https://github.com/zed-industries/merman;a3ed8d9f3fd1d74c802f25ed9edd501743796504;merman-%commit%/crates/merman'
+	[refineable]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/refineable'
 	[rodio]='https://github.com/RustAudio/rodio;3ee9745862279ce1d18db593155016e7ce024aeb;rodio-%commit%'
+	[scheduler]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/scheduler'
+	[sum_tree]='https://github.com/zed-industries/gpui;72729192efec27c9f1072f5fba3c272dc38ee2fa;gpui-%commit%/crates/sum_tree'
 	[trash]='https://github.com/zed-industries/trash-rs;41c6c800d884a89351f3b8856d12894cccee261d;trash-rs-%commit%'
-	[tree-sitter]='https://github.com/tree-sitter/tree-sitter;cf5d3a63f9fa069fc32b9a73dc28830e427d5ee0;tree-sitter-%commit%/lib'
+	[tree-sitter]='https://github.com/tree-sitter/tree-sitter;80e2aa24464f4388d5436f9f13cd02bb46f0ff9c;tree-sitter-%commit%/lib'
 	[tree-sitter-cpp]='https://github.com/tree-sitter/tree-sitter-cpp;5cb9b693cfd7bfacab1d9ff4acac1a4150700609;tree-sitter-cpp-%commit%'
 	[tree-sitter-gitcommit]='https://github.com/zed-industries/tree-sitter-git-commit;88309716a69dd13ab83443721ba6e0b491d37ee9;tree-sitter-git-commit-%commit%'
 	[tree-sitter-go]='https://github.com/zed-industries/tree-sitter-go;6862a49e3c5a7567a6c576420e9a8f944e198a85;tree-sitter-go-%commit%'
 	[tree-sitter-gomod]='https://github.com/camdencheek/tree-sitter-go-mod;2e886870578eeba1927a2dc4bd2e2b3f598c5f9a;tree-sitter-go-mod-%commit%'
 	[tree-sitter-gowork]='https://github.com/zed-industries/tree-sitter-go-work;acb0617bf7f4fda02c6217676cc64acb89536dc7;tree-sitter-go-work-%commit%'
-	[tree-sitter-heex]='https://github.com/zed-industries/tree-sitter-heex;1dd45142fbb05562e35b2040c6129c9bca346592;tree-sitter-heex-%commit%'
-	[tree-sitter-language]='https://github.com/tree-sitter/tree-sitter;cf5d3a63f9fa069fc32b9a73dc28830e427d5ee0;tree-sitter-%commit%/crates/language'
+	[tree-sitter-language]='https://github.com/tree-sitter/tree-sitter;80e2aa24464f4388d5436f9f13cd02bb46f0ff9c;tree-sitter-%commit%/crates/language'
 	[tree-sitter-md]='https://github.com/zed-industries/tree-sitter-markdown;b596e737286780d7bfa9fcddceaeeb754574b352;tree-sitter-markdown-%commit%'
 	[tree-sitter-typescript]='https://github.com/zed-industries/tree-sitter-typescript;e2c53597d6a5d9cf7bbe8dccde576fe1e46c5899;tree-sitter-typescript-%commit%'
-	[tree-sitter-yaml]='https://github.com/zed-industries/tree-sitter-yaml;baff0b51c64ef6a1fb1f8390f3ad6015b83ec13a;tree-sitter-yaml-%commit%'
-	[wasm_thread]='https://github.com/zed-industries/wasm_thread;0cf96c7708dfb97ccf3da50347e25edcf75d6937;wasm_thread-%commit%'
 	[webrtc-sys-build]='https://github.com/zed-industries/livekit-rust-sdks;fbda05eb278b4a7c5be8fc9b2a92e9b62e732236;livekit-rust-sdks-%commit%/webrtc-sys/build'
 	[webrtc-sys]='https://github.com/zed-industries/livekit-rust-sdks;fbda05eb278b4a7c5be8fc9b2a92e9b62e732236;livekit-rust-sdks-%commit%/webrtc-sys'
-	[wgpu]='https://github.com/gfx-rs/wgpu;cddb2f5d80dc0009b2ef6767635140cacf90a007;wgpu-%commit%/wgpu'
 	[windows-capture]='https://github.com/zed-industries/windows-capture;f0d6c1b6691db75461b732f6d5ff56eed002eeb9;windows-capture-%commit%'
 	[wprcontrol]='https://github.com/zed-industries/wprcontrol;cd811f7d744f65291e13131b1d907fda63ed91a1;wprcontrol-%commit%'
 	[xim-ctext]='https://github.com/zed-industries/xim-rs;16f35a2c881b815a2b6cdfd6687988e84f8447d8;xim-rs-%commit%/xim-ctext'
@@ -207,14 +218,6 @@ src_prepare() {
 	local ASYNC_PROCESS_GIT="async-process = { git = \"https://github.com/zed-industries/async-process.git\", rev = \"${ASYNC_PROCESS_COMMIT}\" }"
 	local ASYNC_PROCESS_PATH="async-process = { path = \"${WORKDIR}/async-process-${ASYNC_PROCESS_COMMIT}\" }"
 
-	local ASYNC_TASK_COMMIT="41fd3359c75e221bd8b187a8ee361aa309c1714c"
-	local ASYNC_TASK_GIT="async-task = { git = \"https://github.com/smol-rs/async-task\", rev = \"${ASYNC_TASK_COMMIT}\" }"
-	local ASYNC_TASK_PATH="async-task = { path = \"${WORKDIR}/async-task-${ASYNC_TASK_COMMIT}\" }"
-
-	local CPAL_COMMIT="e1612d5d98152f8dc2a62e1b51ef7cbf4f7f26b7"
-	local CPAL_GIT="cpal = { git = \"https://github.com/RustAudio/cpal\", rev = \"${CPAL_COMMIT}\" }"
-	local CPAL_PATH="cpal = { path = \"${WORKDIR}/cpal-${CPAL_COMMIT}\" }"
-
 	local KHRONOS_EGL_COMMIT="42214b36347b108fd9630ca6254b96dde59e04fe"
 	local KHRONOS_EGL_GIT="khronos-egl = { git = \"https://github.com/zed-industries/khronos-egl\", rev = \"${KHRONOS_EGL_COMMIT}\" }"
 	local KHRONOS_EGL_PATH="khronos-egl = { path = \"${WORKDIR}/khronos-egl-${KHRONOS_EGL_COMMIT}\" }"
@@ -223,7 +226,7 @@ src_prepare() {
 	local CRASH_CONTEXT_GIT="crash-context = { git = \"https://github.com/rust-minidump/minidump-writer\", rev = \"${CRASH_CONTEXT_COMMIT}\" }"
 	local CRASH_CONTEXT_PATH="crash-context = { path = \"${WORKDIR}/minidump-writer-${CRASH_CONTEXT_COMMIT}/crates/crash-context\" }"
 
-	local TREE_SITTER_COMMIT="cf5d3a63f9fa069fc32b9a73dc28830e427d5ee0"
+	local TREE_SITTER_COMMIT="80e2aa24464f4388d5436f9f13cd02bb46f0ff9c"
 	local TREE_SITTER_GIT="tree-sitter = { git = \"https://github.com/tree-sitter/tree-sitter\", rev = \"${TREE_SITTER_COMMIT}\" }"
 	local TREE_SITTER_PATH="tree-sitter = \\{ path = \"${WORKDIR}/tree-sitter-${TREE_SITTER_COMMIT}/lib\" \\}"
 	local TREE_SITTER_LANGUAGE_GIT="tree-sitter-language = { git = \"https://github.com/tree-sitter/tree-sitter\", rev = \"${TREE_SITTER_COMMIT}\" }"
@@ -237,19 +240,11 @@ src_prepare() {
 	local WEBRTC_SYS_GIT="webrtc-sys = { git = \"https://github.com/zed-industries/livekit-rust-sdks\", rev = \"${LIVEKIT_COMMIT}\""
 	local WEBRTC_SYS_PATH="webrtc-sys = \\{ path = \"${WORKDIR}/livekit-rust-sdks-${LIVEKIT_COMMIT}/webrtc-sys\""
 
-	local WASM_THREAD_COMMIT="0cf96c7708dfb97ccf3da50347e25edcf75d6937"
-	local WASM_THREAD_GIT="git = \"https://github.com/zed-industries/wasm_thread\", rev = \"0cf96c7708dfb97ccf3da50347e25edcf75d6937\""
-	local WASM_THREAD_PATH="path = \"${WORKDIR}/wasm_thread-${WASM_THREAD_COMMIT}\""
-
-	sed -i "s#${WASM_THREAD_GIT}#${WASM_THREAD_PATH}#g" "${S}/crates/gpui_web/Cargo.toml" || die "wasm_thread path replacement failed"
-
 	sed -e "s#${CALLOOP_GIT}#${CALLOOP_PATH}#" \
 		-e "s#${NOTIFY_GIT}#${NOTIFY_PATH}#" \
 		-e "s#${NOTIFY_TYPES_GIT}#${NOTIFY_TYPES_PATH}#" \
 		-e "s#${WIN_CAP_GIT}#${WIN_CAP_PATH}#" \
 		-e "s#${ASYNC_PROCESS_GIT}#${ASYNC_PROCESS_PATH}#" \
-		-e "s#${ASYNC_TASK_GIT}#${ASYNC_TASK_PATH}#" \
-		-e "s#${CPAL_GIT}#${CPAL_PATH}#" \
 		-e "s#${KHRONOS_EGL_GIT}#${KHRONOS_EGL_PATH}#" \
 		-e "s#${CRASH_CONTEXT_GIT}#${CRASH_CONTEXT_PATH}#" \
 		-e "s#${TREE_SITTER_GIT}#${TREE_SITTER_PATH}#" \
