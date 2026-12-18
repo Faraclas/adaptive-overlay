@@ -14,7 +14,7 @@ inherit go-module
 
 DESCRIPTION="Declarative diagramming language with native SVG, PNG, and PDF export"
 HOMEPAGE="https://d2lang.com https://github.com/d2lang/d2"
-# v0.9.0: d5a51743b6d5c00f1ec6f8340003f5d5a6ba4eda
+# v0.11.0: 36a642ad864956629474c18ceab7ed9e6132ef3f
 SRC_URI="
 	https://github.com/d2lang/d2/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/Faraclas/adaptive-overlay/releases/download/d2-deps-${PV}/${P}-go-deps.tar.xz
@@ -24,13 +24,14 @@ LICENSE="Apache-2.0 BSD BSD-2 EPL-2.0 ISC MIT MPL-2.0 OFL-1.1
 	SunSoft Unicode-3.0 Unicode-DFS-2016"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="+mcp test"
+IUSE="+mcp test video"
 RESTRICT="!test? ( test )"
 
 BDEPEND="
-	>=dev-lang/go-1.27.0:=
+	>=dev-lang/go-1.27.4:=
 	test? ( dev-vcs/git )
 "
+RDEPEND="video? ( >=media-video/ffmpeg-5.1 )"
 PDEPEND="mcp? ( >=media-gfx/d2-mcp-0.1.0 )"
 
 src_compile() {
@@ -50,8 +51,8 @@ src_test() {
 		./d2ast ./d2parser ./d2format ./d2ir ./d2compiler \
 		./d2graph ./d2oracle \
 		./d2layouts/d2dagrelayout ./d2layouts/d2elklayout \
-		./d2layouts/d2grid ./d2layouts/d2sequence \
-		./lib/color ./lib/font ./lib/geo ./lib/shape ./lib/urlenc
+		./internal/d2layouts/d2grid ./internal/d2layouts/d2sequence \
+		./internal/color ./internal/font ./lib/geo ./lib/shape ./internal/urlenc
 }
 
 src_install() {
@@ -72,7 +73,7 @@ src_install() {
 		d2layouts/d2elklayout/NOTICE.txt \
 		d2renderers/d2fonts/NOTICE.txt \
 		d2renderers/d2fonts/NotoColorEmoji-OFL.txt \
-		d2renderers/d2sketch/NOTICE.txt \
+		internal/d2renderers/d2sketch/NOTICE.txt \
 		d2renderers/d2svg/NOTICE.txt \
 		lib/textmeasure/NOTICE.txt
 	do
