@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <longdescription>
+    Host-side Podman habitat lifecycle tools, chat and memory search CLI,
+    and zero-secret UTCP credential broker for Ouroboros agents.
+  </longdescription>
+  <use>
+    <flag name="habitat">Install the ouroboros-home Podman container lifecycle CLI, Containerfile, and system health checker</flag>
+    <flag name="skills">Install the collaborate-with-viper agent skill under /usr/share/ouroboros-host/skills</flag>
+  </use>
+  <upstream>
+    <remote-id type="github">Faraclas/ouroboros-extras</remote-id>
+  </upstream>
+</pkgmetadata>
