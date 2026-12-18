@@ -138,6 +138,17 @@
     "notes": "Self-modifying autonomous agent; runs inside containers/ouroboros-home via scripts/ouroboros-home.sh. Strips unused gigachat and huggingface_hub deps and relaxes mcp/tree-sitter upper bounds."
   },
   {
+    "category": "app-ai",
+    "name": "ouroboros-host",
+    "upstream_repo": "Faraclas/ouroboros-extras",
+    "upstream_type": "github-release",
+    "version_pattern": "v([0-9]+\\.[0-9]+\\.[0-9]+)",
+    "build_system": "python",
+    "repackage": false,
+    "auto_upgrade": false,
+    "notes": "Host-side Podman habitat lifecycle CLI (ouroboros-home), chat/search CLI (ouroboros-chat/viper-chat), and zero-secret UTCP credential broker for Ouroboros."
+  },
+  {
     "category": "dev-python",
     "name": "tree-sitter-language-pack",
     "upstream_repo": "Goldziher/tree-sitter-language-pack",
