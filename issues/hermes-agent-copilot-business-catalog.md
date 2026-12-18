@@ -2,7 +2,7 @@
 
 - Package: `app-ai/hermes-agent`
 - Patch: `files/hermes-agent-1.0.3-copilot-plan-host-catalog.patch` (used by
-  1.0.4 and 1.0.6). `hermes-agent-1.0.0-copilot-plan-host-catalog.patch`
+  1.0.4 and 1.0.7). `hermes-agent-1.0.0-copilot-plan-host-catalog.patch`
   was retired with `hermes-agent-1.0.0.ebuild`. The 0.23.2 patch was
   rebuilt from the 0.22.7 patch, removed with the 0.23.1 ebuild: 0.23.2
   added an import above the first hunk.
@@ -11,9 +11,9 @@
 - Upstream: issue <https://github.com/NousResearch/hermes-agent/issues/142480>,
   PR <https://github.com/NousResearch/hermes-agent/pull/142481>,
   plugin PR <https://github.com/NousResearch/hermes-labs-plugins/pull/143>
-- Status: open (re-checked 2026-12-17: #142480, #142481 at `f4e14b73`,
+- Status: open (re-checked 2026-12-18: #142480, #142481 at `f4e14b73`,
   and hermes-labs-plugins#143 remain open; #165971 shipped in v1.0.0
-  while v1.0.6 pins `49f0c0f` without #143)
+  while v1.0.7 pins `49f0c0f` without #143)
 - Drop when: a packaged release contains #142481, or contains #165971 together
   with a pinned `github-copilot` plugin sha containing hermes-labs-plugins#143,
   and the picker lists the live catalog with
@@ -78,10 +78,11 @@ only changes the catalog request headers.
 
 ## Our patch
 
-1.0.3 and 1.0.4: `hermes-agent-1.0.3-copilot-plan-host-catalog.patch` is
+1.0.4 and 1.0.7: `hermes-agent-1.0.3-copilot-plan-host-catalog.patch` is
 #142481's code and test diff at head `c3b9a046` (24 tests, omitting
-`website/` docs), rebased onto v1.0.3 and shared by v1.0.4 (both include
-#165971 while pinning `github-copilot` plugin `49f0c0f` without #143).
+`website/` docs), rebased onto v1.0.3 and shared by v1.0.4 and v1.0.7
+(both include #165971 while pinning `github-copilot` plugin `49f0c0f`
+without #143).
 `hermes-agent-1.0.0-copilot-plan-host-catalog.patch` was retired with
 `hermes-agent-1.0.0.ebuild`, and
 `hermes-agent-0.23.2-copilot-plan-host-catalog.patch` with 0.23.6.
@@ -123,9 +124,9 @@ lists the live Copilot Business catalog.
   whether #142481 landed; if not, the patch must be redone against that
   core, using `profile_for_host`. Done for 0.22.7 (2026-11-05): the PR's
   current revision already uses `profile_for_host`, so it is carried as is.
-- 1.0.3 and 1.0.4 share `hermes-agent-1.0.3-copilot-plan-host-catalog.patch`
+- 1.0.4 and 1.0.7 share `hermes-agent-1.0.3-copilot-plan-host-catalog.patch`
   (#165971 is in core without #142481 or #143; the 1.0.0 patch was retired
-  with `hermes-agent-1.0.0.ebuild`). On upgrades `> 1.0.4`:
+  with `hermes-agent-1.0.0.ebuild`). On upgrades `> 1.0.7`:
   1. If the new release includes #142481 **or** its
      `plugin-catalog/github-copilot.yaml` (`HERMES_COPILOT_COMMIT`) includes
      hermes-labs-plugins#143 alongside #165971: drop the core plan-host

@@ -11,8 +11,8 @@ inherit distutils-r1 systemd
 DESCRIPTION="The agent that grows with you"
 HOMEPAGE="https://github.com/NousResearch/hermes-agent"
 
-# Tag v1.0.6 commit for install-stamp.json provenance
-HERMES_COMMIT="bfc3c81caa2837c53baa6930c3c9a458b1c0acc0"
+# Tag v1.0.7 commit for install-stamp.json provenance
+HERMES_COMMIT="364f6582025d4c9c85690e1030924699f175b02d"
 # github-copilot plugin (Copilot left core in 0.22.6): the sha the core's
 # plugin-catalog/github-copilot.yaml pins. Bump together with that file.
 HERMES_COPILOT_COMMIT="49f0c0fa124107ab6e672dfe187ddd669f648bd6"
@@ -169,7 +169,8 @@ PATCHES=(
 )
 
 src_prepare() {
-	sed -i -e "s/version = \"0.0.0\"/version = \"${PV}\"/" pyproject.toml || die
+	sed -i -e "/^\[project\]$/,/^\[/ s/^version = \".*\"$/version = \"${PV}\"/" pyproject.toml || die
+	grep -qxF "version = \"${PV}\"" pyproject.toml || die "Failed to set pyproject.toml version to ${PV}"
 	export HERMES_NIX_BUILD=1
 
 	cat >> hermes_bootstrap.py <<- 'EOF' || die
