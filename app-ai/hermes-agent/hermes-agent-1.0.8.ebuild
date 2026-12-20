@@ -91,7 +91,7 @@ RDEPEND="
 	dev-python/qrcode[${PYTHON_USEDEP}]
 	dev-python/firecrawl-anydoc[${PYTHON_USEDEP}]
 	net-libs/nodejs
-	browser? ( dev-python/browser-harness[${PYTHON_USEDEP}] )
+	browser? ( >=dev-python/browser-harness-0.1.16[${PYTHON_USEDEP}] )
 	elibc_glibc? (
 		browser? (
 			|| (
@@ -107,7 +107,7 @@ RDEPEND="
 		dev-python/ddgs[${PYTHON_USEDEP}]
 	)
 	computer-use? (
-		x11-misc/cua-driver
+		>=x11-misc/cua-driver-0.76.3
 		dev-python/starlette[${PYTHON_USEDEP}]
 	)
 	discord? (
