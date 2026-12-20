@@ -11,8 +11,8 @@ inherit distutils-r1 systemd
 DESCRIPTION="The agent that grows with you"
 HOMEPAGE="https://github.com/NousResearch/hermes-agent"
 
-# Tag v1.0.4 commit for install-stamp.json provenance
-HERMES_COMMIT="3158e0779add50282a6fa69e16e4eb2a26a9a623"
+# Tag v1.0.8 commit for install-stamp.json provenance
+HERMES_COMMIT="a6a705983d77be85fa50121eb5f7768f4f6c321d"
 # github-copilot plugin (Copilot left core in 0.22.6): the sha the core's
 # plugin-catalog/github-copilot.yaml pins. Bump together with that file.
 HERMES_COPILOT_COMMIT="49f0c0fa124107ab6e672dfe187ddd669f648bd6"
@@ -91,7 +91,7 @@ RDEPEND="
 	dev-python/qrcode[${PYTHON_USEDEP}]
 	dev-python/firecrawl-anydoc[${PYTHON_USEDEP}]
 	net-libs/nodejs
-	browser? ( dev-python/browser-harness[${PYTHON_USEDEP}] )
+	browser? ( >=dev-python/browser-harness-0.1.16[${PYTHON_USEDEP}] )
 	elibc_glibc? (
 		browser? (
 			|| (
@@ -107,7 +107,7 @@ RDEPEND="
 		dev-python/ddgs[${PYTHON_USEDEP}]
 	)
 	computer-use? (
-		x11-misc/cua-driver
+		>=x11-misc/cua-driver-0.76.3
 		dev-python/starlette[${PYTHON_USEDEP}]
 	)
 	discord? (
@@ -169,7 +169,8 @@ PATCHES=(
 )
 
 src_prepare() {
-	sed -i -e "s/version = \"0.0.0\"/version = \"${PV}\"/" pyproject.toml || die
+	sed -i -e "/^\[project\]$/,/^\[/ s/^version = \".*\"$/version = \"${PV}\"/" pyproject.toml || die
+	grep -qxF "version = \"${PV}\"" pyproject.toml || die "Failed to set pyproject.toml version to ${PV}"
 	export HERMES_NIX_BUILD=1
 
 	cat >> hermes_bootstrap.py <<- 'EOF' || die
