@@ -1,15 +1,15 @@
-D2 0.10.1 supplemental bundled notices
+D2 0.12.0 supplemental bundled notices
 ======================================
 
 D2 source: https://github.com/d2lang/d2
-Version: v0.10.1
-Source commit: fa801c8009c316d37bbbac3fa0a1e3b677445ab2
+Version: v0.12.0
+Source commit: a77aee4f9f9d97cadc395bd2f5a5f4cd02e33b40
 
 This file supplements, and does not replace, D2's LICENSE.txt,
 THIRD_PARTY_NOTICES.txt, package-local notices, and the license and notice
 files supplied by its Go modules. The ebuild installs the upstream font,
 Pixel, and github-markdown-css notices alongside THIRD_PARTY_NOTICES.txt.
-The companion d2-0.10.1-module-sources.txt records the exact source archive
+The companion d2-0.12.0-module-sources.txt records the exact source archive
 and module graph. Source comment markers have been removed from the inline
 notices below; license text may be line-wrapped.
 
@@ -93,7 +93,7 @@ written authorization of the copyright holder.
 2. Unicode 17.0.0 data: Unicode License V3
 ==========================================
 
-Modules: github.com/go-text/typesetting v0.3.4 and golang.org/x/text v0.44.0.
+Modules: github.com/go-text/typesetting v0.3.4 and golang.org/x/text v0.45.0.
 The go-text internal/unicodedata tables and x/text unicode/norm tables include
 Unicode 17.0.0 data. The Unicode 17.0.0 attribution below is retained from
 the official data release:

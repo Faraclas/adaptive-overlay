@@ -1,16 +1,16 @@
-D2 0.10.1 supplemental runtime notices
+D2 0.12.0 supplemental runtime notices
 ====================================
 
-Companion to d2-0.10.1-bundled-notices.txt. The original section
+Companion to d2-0.12.0-bundled-notices.txt. The original section
 numbers are retained. These source-header extracts supplement, and
 do not replace, the licenses and notices installed from Go modules.
 
 6. D2 font subsetting and Go-pdf: inline ISC notices
 ==================================================
 
-D2 file: lib/font/subsetFont.go
+D2 file: internal/font/subsetFont.go
 Source:
-https://github.com/d2lang/d2/blob/fa801c8009c316d37bbbac3fa0a1e3b677445ab2/lib/font/subsetFont.go
+https://github.com/d2lang/d2/blob/a77aee4f9f9d97cadc395bd2f5a5f4cd02e33b40/internal/font/subsetFont.go
 Original header identifies https://github.com/jung-kurt/gofpdf.
 
 Go module: codeberg.org/go-pdf/fpdf v0.12.0
@@ -23,7 +23,7 @@ The identical permission and disclaimer text printed after the list applies
 to every listed original attribution. Go-pdf's current root MIT LICENSE
 is retained separately; it does not replace these legacy notices.
 
-D2 lib/font/subsetFont.go; Go-pdf utf8fontfile.go:
+D2 internal/font/subsetFont.go; Go-pdf utf8fontfile.go:
 Copyright (c) 2019 Arteom Korotkiy (Gmail: arteomkorotkiy)
 
 Go-pdf def.go, fpdf.go, protect.go:
@@ -129,4 +129,3 @@ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
 ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-

@@ -14,7 +14,7 @@ inherit go-module
 
 DESCRIPTION="Declarative diagramming language with native SVG, PNG, and PDF export"
 HOMEPAGE="https://d2lang.com https://github.com/d2lang/d2"
-# v0.10.1: fa801c8009c316d37bbbac3fa0a1e3b677445ab2
+# v0.12.0: a77aee4f9f9d97cadc395bd2f5a5f4cd02e33b40
 SRC_URI="
 	https://github.com/d2lang/d2/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/Faraclas/adaptive-overlay/releases/download/d2-deps-${PV}/${P}-go-deps.tar.xz
@@ -51,8 +51,8 @@ src_test() {
 		./d2ast ./d2parser ./d2format ./d2ir ./d2compiler \
 		./d2graph ./d2oracle \
 		./d2layouts/d2dagrelayout ./d2layouts/d2elklayout \
-		./d2layouts/d2grid ./d2layouts/d2sequence \
-		./lib/color ./lib/font ./lib/geo ./lib/shape ./lib/urlenc
+		./internal/d2layouts/d2grid ./internal/d2layouts/d2sequence \
+		./internal/color ./internal/font ./lib/geo ./lib/shape ./internal/urlenc
 }
 
 src_install() {
@@ -73,7 +73,7 @@ src_install() {
 		d2layouts/d2elklayout/NOTICE.txt \
 		d2renderers/d2fonts/NOTICE.txt \
 		d2renderers/d2fonts/NotoColorEmoji-OFL.txt \
-		d2renderers/d2sketch/NOTICE.txt \
+		internal/d2renderers/d2sketch/NOTICE.txt \
 		d2renderers/d2svg/NOTICE.txt \
 		lib/textmeasure/NOTICE.txt
 	do
