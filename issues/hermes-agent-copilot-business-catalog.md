@@ -2,7 +2,7 @@
 
 - Package: `app-ai/hermes-agent`
 - Patch: `files/hermes-agent-1.0.3-copilot-plan-host-catalog.patch` (used by
-  1.0.4 and 1.0.7). `hermes-agent-1.0.0-copilot-plan-host-catalog.patch`
+  1.0.7 and 1.0.8). `hermes-agent-1.0.0-copilot-plan-host-catalog.patch`
   was retired with `hermes-agent-1.0.0.ebuild`. The 0.23.2 patch was
   rebuilt from the 0.22.7 patch, removed with the 0.23.1 ebuild: 0.23.2
   added an import above the first hunk.
@@ -11,9 +11,9 @@
 - Upstream: issue <https://github.com/NousResearch/hermes-agent/issues/142480>,
   PR <https://github.com/NousResearch/hermes-agent/pull/142481>,
   plugin PR <https://github.com/NousResearch/hermes-labs-plugins/pull/143>
-- Status: open (re-checked 2026-12-18: #142480, #142481 at `f4e14b73`,
+- Status: open (re-checked 2026-12-20: #142480, #142481 at `f4e14b73`,
   and hermes-labs-plugins#143 remain open; #165971 shipped in v1.0.0
-  while v1.0.7 pins `49f0c0f` without #143)
+  while v1.0.8 pins `49f0c0f` without #143)
 - Drop when: a packaged release contains #142481, or contains #165971 together
   with a pinned `github-copilot` plugin sha containing hermes-labs-plugins#143,
   and the picker lists the live catalog with
