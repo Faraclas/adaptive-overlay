@@ -671,7 +671,7 @@ BDEPEND="
 PATCHES=(
 	# Treat /usr/bin/cua-driver as package-managed so `cua-driver update
 	# --apply` and channel switching never replace Portage-owned files.
-	"${FILESDIR}"/${PN}-0.51.5-portage-managed.patch
+	"${FILESDIR}"/${PN}-0.76.7-portage-managed.patch
 )
 
 QA_FLAGS_IGNORED="usr/bin/.*"
