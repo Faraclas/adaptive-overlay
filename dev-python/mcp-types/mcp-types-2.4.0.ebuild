@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=standalone
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1
 
@@ -26,6 +26,7 @@ RESTRICT="mirror strip test"
 # pure-Python wheel published for this exact version instead.
 RDEPEND="
 	>=dev-python/pydantic-2.12.0[${PYTHON_USEDEP}]
+	python_targets_python3_15? ( >=dev-python/pydantic-2.14.0[${PYTHON_USEDEP}] )
 	>=dev-python/typing-extensions-4.13.0[${PYTHON_USEDEP}]
 "
 
