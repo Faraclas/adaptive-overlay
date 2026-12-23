@@ -156,6 +156,42 @@ else
     fail "browser disabled but headless Chrome service was installed"
 fi
 
+echo "--- Webapp bundle ---"
+WEBAPP="$IMAGE/usr/share/hermes-agent/webapp_dist"
+if [[ " ${USE:-} " == *" -webapp "* ]]; then
+    if [ ! -e "$WEBAPP" ]; then
+        pass "webapp disabled: bundle not installed"
+    else
+        fail "webapp disabled but $WEBAPP was installed"
+    fi
+else
+    check "$SITE/hermes_bootstrap.py" \
+        'os.environ.setdefault("HERMES_WEBAPP_DIST", "/usr/share/hermes-agent/webapp_dist")' \
+        "hermes_bootstrap: HERMES_WEBAPP_DIST default"
+    for f in index.html .hermes-product hermes-build.json renderer-manifest.json notification-worker.js; do
+        if [ -f "$WEBAPP/$f" ]; then
+            pass "webapp_dist: $f"
+        else
+            fail "webapp_dist: $f"
+        fi
+    done
+    if env -i PATH="$PATH" PYTHONPATH="$SITE" HERMES_WEBAPP_DIST="$WEBAPP" python3 -c '
+import sys
+from pathlib import Path
+from hermes_cli.webapp import packaged_webapp_dist, prepare_webapp_renderer, mark_webapp_stale
+from gateway.webapp_listener import bundle_missing_reason
+expected = Path(sys.argv[1])
+assert packaged_webapp_dist() == expected
+assert prepare_webapp_renderer(Path("/nonexistent-checkout")) == expected
+assert mark_webapp_stale(Path("/nonexistent-checkout")) is False
+assert bundle_missing_reason(expected) is None
+' "$WEBAPP" 2>&1; then
+        pass "webapp_dist: packaged_webapp_dist() and listener checks pass without writes"
+    else
+        fail "webapp_dist: runtime verification failed"
+    fi
+fi
+
 echo ""
 echo "==> $PASS passed, $FAIL failed"
 [ "$FAIL" -eq 0 ]
