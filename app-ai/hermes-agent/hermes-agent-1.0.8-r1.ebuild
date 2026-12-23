@@ -137,18 +137,24 @@ hermes_agent_prepare_node_deps() {
 	if use webapp; then
 		workspaces+=( apps/desktop )
 	fi
+	cat > "${T}/prepare-node-deps.mjs" <<- 'EOF' || die
+	import { resolve } from "node:path";
+	import { pathToFileURL } from "node:url";
+
+	const { prepareNodeDependencies } = await import(
+		pathToFileURL(resolve("scripts/build/node-deps.mjs")).href
+	);
+	prepareNodeDependencies({
+		source: ".",
+		workspaces: process.argv.slice(2),
+		electron: false,
+	});
+	EOF
 	PATH="${WORKDIR}/package:${PATH}" \
 	PNPM_HOME="${T}/pnpm" \
 	npm_config_store_dir="${T}/pnpm-store" \
 	pnpm_config_ignore_scripts=true \
-		node --input-type=module -e '
-			import { prepareNodeDependencies } from "./scripts/build/node-deps.mjs";
-			prepareNodeDependencies({
-				source: ".",
-				workspaces: process.argv.slice(1),
-				electron: false,
-			});
-		' -- "${workspaces[@]}" || die
+		node "${T}/prepare-node-deps.mjs" "${workspaces[@]}" || die
 }
 
 hermes_agent_build_tui() {
