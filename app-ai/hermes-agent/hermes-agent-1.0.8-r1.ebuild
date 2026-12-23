@@ -38,7 +38,7 @@ SRC_URI+="
 
 LICENSE="MIT"
 SLOT="0"
-IUSE="browser computer-use +copilot +dashboard discord +mcp +websearch"
+IUSE="browser computer-use +copilot +dashboard discord +mcp +webapp +websearch"
 # Google Chrome providers are glibc-only. The elibc_glibc guard in
 # RDEPEND is also needed: pkgcheck does not apply REQUIRED_USE elibc logic
 # when solving deps on musl profiles.
@@ -127,17 +127,34 @@ hermes_agent_prepare_node_deps() {
 		return
 	fi
 	local workspaces=(
-		--workspace apps/shared
-		--workspace ui-tui
-		--workspace ui-tui/packages/hermes-ink
+		apps/shared
+		ui-tui
+		ui-tui/packages/hermes-ink
 	)
 	if use dashboard; then
-		workspaces+=( --workspace web )
+		workspaces+=( web )
 	fi
+	if use webapp; then
+		workspaces+=( apps/desktop )
+	fi
+	cat > "${T}/prepare-node-deps.mjs" <<- 'EOF' || die
+	import { resolve } from "node:path";
+	import { pathToFileURL } from "node:url";
+
+	const { prepareNodeDependencies } = await import(
+		pathToFileURL(resolve("scripts/build/node-deps.mjs")).href
+	);
+	prepareNodeDependencies({
+		source: ".",
+		workspaces: process.argv.slice(2),
+		electron: false,
+	});
+	EOF
 	PATH="${WORKDIR}/package:${PATH}" \
 	PNPM_HOME="${T}/pnpm" \
 	npm_config_store_dir="${T}/pnpm-store" \
-		node scripts/build/node-deps.mjs --source . "${workspaces[@]}" || die
+	pnpm_config_ignore_scripts=true \
+		node "${T}/prepare-node-deps.mjs" "${workspaces[@]}" || die
 }
 
 hermes_agent_build_tui() {
@@ -150,6 +167,14 @@ hermes_agent_build_web() {
 	hermes_agent_prepare_node_deps
 	rm -rf hermes_cli/web_dist || die
 	node scripts/build/web.mjs || die
+}
+
+hermes_agent_build_webapp() {
+	hermes_agent_prepare_node_deps
+	rm -rf "${T}/webapp_dist" || die
+	RAYON_NUM_THREADS=4 \
+	NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}" \
+		node scripts/build/webapp.mjs --source . --out "${T}/webapp_dist" || die
 }
 
 PATCHES=(
@@ -181,6 +206,8 @@ src_prepare() {
 	        os.environ.setdefault("HERMES_NODE", "/usr/bin/node")
 	    if os.path.isfile("/usr/bin/cua-driver"):
 	        os.environ.setdefault("HERMES_CUA_DRIVER_CMD", "/usr/bin/cua-driver")
+	    if os.path.isfile("/usr/share/hermes-agent/webapp_dist/index.html"):
+	        os.environ.setdefault("HERMES_WEBAPP_DIST", "/usr/share/hermes-agent/webapp_dist")
 	EOF
 
 	cat > "${T}/install-stamp.json" <<- EOF || die
@@ -211,6 +238,9 @@ src_compile() {
 	hermes_agent_build_tui
 	if use dashboard; then
 		hermes_agent_build_web
+	fi
+	if use webapp; then
+		hermes_agent_build_webapp
 	fi
 }
 
@@ -265,6 +295,10 @@ src_install() {
 	if use dashboard; then
 		systemd_douserunit "${FILESDIR}/hermes-dashboard.service"
 	fi
+	if use webapp; then
+		insinto /usr/share/${PN}
+		doins -r "${T}/webapp_dist"
+	fi
 }
 
 pkg_postinst() {
@@ -302,6 +336,17 @@ pkg_postinst() {
 		elog "  Remote access: ssh -L 9119:127.0.0.1:9119 <user>@<host>"
 		elog "    then open http://localhost:9119"
 		elog "  After every Hermes upgrade: systemctl --user restart hermes-dashboard"
+	fi
+
+	if use webapp; then
+		elog " "
+		elog "===== Hermes webapp (browser-hosted Desktop, 127.0.0.1:9120) ====="
+		elog "  Served by the gateway; enable and open (as your user):"
+		elog "    1. hermes webapp"
+		elog "  Or enable headlessly in ~/.hermes/config.yaml:"
+		elog "    1. hermes config set webapp.enabled true"
+		elog "    2. systemctl --user restart hermes-gateway"
+		elog "  Remote access: ssh -L 9120:127.0.0.1:9120 <user>@<host>"
 	fi
 
 	if use browser; then
