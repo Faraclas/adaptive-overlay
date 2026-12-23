@@ -38,7 +38,7 @@ SRC_URI+="
 
 LICENSE="MIT"
 SLOT="0"
-IUSE="browser computer-use +copilot +dashboard discord +mcp +webapp +websearch"
+IUSE="browser computer-use +copilot dashboard discord +mcp +webapp +websearch"
 # Google Chrome providers are glibc-only. The elibc_glibc guard in
 # RDEPEND is also needed: pkgcheck does not apply REQUIRED_USE elibc logic
 # when solving deps on musl profiles.
