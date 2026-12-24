@@ -1,9 +1,9 @@
 # cua-driver: self-updater must defer to Portage
 
 - Package: `x11-misc/cua-driver`
-- Patch: `files/cua-driver-0.76.7-portage-managed.patch` (0.76.7, 0.79.3)
+- Patch: `files/cua-driver-0.76.7-portage-managed.patch` (0.79.3, 0.85.0)
 - Upstream: none filed
-- Status: local (checked 2026-12-20)
+- Status: local (checked 2026-12-24)
 - Drop when: upstream offers a generic "managed by the system package
   manager" switch we can set at build time.
 

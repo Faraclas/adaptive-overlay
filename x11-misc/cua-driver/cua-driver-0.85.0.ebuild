@@ -5,7 +5,6 @@ EAPI=8
 
 CRATES="
 	adler2@2.0.1
-	aead@0.6.1
 	aes@0.8.4
 	ahash@0.8.12
 	aho-corasick@1.1.4
@@ -21,7 +20,6 @@ CRATES="
 	anyhow@1.0.102
 	apple-cf@0.9.3
 	apple-metal@0.6.0
-	apple-native-keyring-store@1.0.2
 	arbitrary@1.4.2
 	arrayref@0.3.9
 	arrayvec@0.7.6
@@ -57,7 +55,6 @@ CRATES="
 	bitflags@2.11.1
 	bitvec@1.0.1
 	block-buffer@0.10.4
-	block-buffer@0.12.1
 	block-padding@0.3.3
 	block2@0.5.1
 	block2@0.6.2
@@ -83,15 +80,11 @@ CRATES="
 	cexpr@0.6.0
 	cfg-expr@0.20.9
 	cfg-if@1.0.4
+	cfg_aliases@0.2.2
 	chacha20@0.10.1
-	chacha20poly1305@0.11.0
 	chrono-tz@0.10.4
 	chrono@0.4.45
-	ciborium-io@0.2.2
-	ciborium-ll@0.2.2
-	ciborium@0.2.2
 	cipher@0.4.4
-	cipher@0.5.2
 	clang-sys@1.8.1
 	clap@4.6.1
 	clap_builder@4.6.0
@@ -99,18 +92,16 @@ CRATES="
 	clap_lex@1.1.0
 	clipboard-rs@0.3.5
 	clipboard-win@5.4.1
-	cmov@0.5.4
 	cobs@0.3.0
 	colorchoice@1.0.5
 	concurrent-queue@2.5.0
 	cookie-factory@0.3.3
-	cookie@0.18.1
+	cookie@0.18.3
 	cookie_store@0.22.1
 	core-foundation-sys@0.8.7
 	core-foundation@0.10.1
 	core-graphics-types@0.2.0
 	core-graphics@0.24.0
-	coset@0.4.2
 	cpufeatures@0.2.17
 	cpufeatures@0.3.0
 	crc32fast@1.5.0
@@ -120,8 +111,6 @@ CRATES="
 	crossbeam-utils@0.8.21
 	crunchy@0.2.4
 	crypto-common@0.1.7
-	crypto-common@0.2.2
-	ctutils@0.4.2
 	data-encoding@2.11.0
 	deranged@0.5.8
 	des@0.8.1
@@ -201,7 +190,6 @@ CRATES="
 	hmac@0.12.1
 	http@1.4.0
 	httparse@1.10.1
-	hybrid-array@0.4.14
 	iana-time-zone-haiku@0.1.2
 	iana-time-zone@0.1.65
 	icu_collections@2.2.0
@@ -219,7 +207,6 @@ CRATES="
 	include_dir_macros@0.7.4
 	indexmap@2.14.0
 	inout@0.1.4
-	inout@0.2.2
 	io-extras@0.19.0
 	io-lifetimes@2.0.4
 	io-lifetimes@3.0.1
@@ -232,8 +219,6 @@ CRATES="
 	jsonc-parser@0.33.2
 	jsonschema-regex@0.46.10
 	jsonschema@0.46.10
-	keyring-core@1.0.0
-	keyring@4.1.6
 	lazy_static@1.5.0
 	leb128fmt@0.1.0
 	libc@0.2.186
@@ -266,6 +251,7 @@ CRATES="
 	native-tls@0.2.18
 	ndarray@0.16.1
 	nix@0.23.2
+	nix@0.31.4
 	nom@1.2.4
 	nom@7.1.3
 	nom@8.0.0
@@ -332,7 +318,6 @@ CRATES="
 	plain@0.2.3
 	png@0.18.1
 	polling@3.11.0
-	poly1305@0.9.1
 	portable-atomic-util@0.2.8
 	portable-atomic@1.15.0
 	postcard@1.1.3
@@ -379,7 +364,7 @@ CRATES="
 	rustix@1.1.4
 	rustls-pki-types@1.14.1
 	rustls-webpki@0.103.16
-	rustls@0.23.45
+	rustls@0.23.46
 	rustversion@1.0.22
 	ryu@1.0.23
 	schannel@0.1.29
@@ -389,7 +374,6 @@ CRATES="
 	screencapturekit@8.0.1
 	scroll@0.12.0
 	scroll_derive@0.12.1
-	secret-service@5.1.0
 	security-framework-sys@2.17.0
 	security-framework@3.7.0
 	semver@1.0.28
@@ -481,7 +465,6 @@ CRATES="
 	uniffi_meta@0.31.0
 	uniffi_pipeline@0.31.0
 	uniffi_udl@0.31.0
-	universal-hash@0.6.1
 	unsafe-libyaml@0.2.11
 	untrusted@0.9.0
 	ureq-proto@0.6.0
@@ -532,7 +515,6 @@ CRATES="
 	windows-interface@0.59.3
 	windows-link@0.1.3
 	windows-link@0.2.1
-	windows-native-keyring-store@1.1.0
 	windows-numerics@0.2.0
 	windows-result@0.3.4
 	windows-strings@0.3.1
@@ -592,7 +574,6 @@ CRATES="
 	yoke@0.8.2
 	zbus-lockstep-macros@0.5.2
 	zbus-lockstep@0.5.2
-	zbus-secret-service-keyring-store@1.0.0
 	zbus@5.16.0
 	zbus_macros@5.16.0
 	zbus_names@4.3.2
@@ -606,7 +587,7 @@ CRATES="
 	zerotrie@0.2.4
 	zerovec-derive@0.11.3
 	zerovec@0.11.6
-	zip@8.6.0
+	zip@9.0.5
 	zlib-rs@0.6.6
 	zmij@1.0.21
 	zopfli@0.8.3
