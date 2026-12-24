@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=standalone
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1
 
@@ -14,7 +14,7 @@ HOMEPAGE="
 	https://github.com/modelcontextprotocol/python-sdk
 	https://pypi.org/project/mcp-types/
 "
-SRC_URI="https://files.pythonhosted.org/packages/ce/48/32583066b155bb5d4507e7887dc88ee23118cc4de8e2a12870c49719e2a8/mcp_types-${PV}-py3-none-any.whl"
+SRC_URI="https://files.pythonhosted.org/packages/ed/d4/f2a4bf200fc0511a73e198e621ff197f4a851df90f4b9bc1d4afa5beb6ae/mcp_types-${PV}-py3-none-any.whl"
 S="${WORKDIR}"
 
 LICENSE="MIT"
@@ -26,6 +26,7 @@ RESTRICT="mirror strip test"
 # pure-Python wheel published for this exact version instead.
 RDEPEND="
 	>=dev-python/pydantic-2.12.0[${PYTHON_USEDEP}]
+	python_targets_python3_15? ( >=dev-python/pydantic-2.14.0[${PYTHON_USEDEP}] )
 	>=dev-python/typing-extensions-4.13.0[${PYTHON_USEDEP}]
 "
 
