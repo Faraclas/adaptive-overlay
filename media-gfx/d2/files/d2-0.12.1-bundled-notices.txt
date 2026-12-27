@@ -1,15 +1,15 @@
-D2 0.11.0 supplemental bundled notices
+D2 0.12.1 supplemental bundled notices
 ======================================
 
 D2 source: https://github.com/d2lang/d2
-Version: v0.11.0
-Source commit: 36a642ad864956629474c18ceab7ed9e6132ef3f
+Version: v0.12.1
+Source commit: 7cdbf6501ef981379dc60e8de6d4092cc042d2e0
 
 This file supplements, and does not replace, D2's LICENSE.txt,
 THIRD_PARTY_NOTICES.txt, package-local notices, and the license and notice
 files supplied by its Go modules. The ebuild installs the upstream font,
 Pixel, and github-markdown-css notices alongside THIRD_PARTY_NOTICES.txt.
-The companion d2-0.11.0-module-sources.txt records the exact source archive
+The companion d2-0.12.1-module-sources.txt records the exact source archive
 and module graph. Source comment markers have been removed from the inline
 notices below; license text may be line-wrapped.
 
@@ -93,7 +93,7 @@ written authorization of the copyright holder.
 2. Unicode 17.0.0 data: Unicode License V3
 ==========================================
 
-Modules: github.com/go-text/typesetting v0.3.4 and golang.org/x/text v0.44.0.
+Modules: github.com/go-text/typesetting v0.3.4 and golang.org/x/text v0.45.0.
 The go-text internal/unicodedata tables and x/text unicode/norm tables include
 Unicode 17.0.0 data. The Unicode 17.0.0 attribution below is retained from
 the official data release:
@@ -153,7 +153,7 @@ authorization of the copyright holder.
 3. HSLuv: original MIT notice
 =============================
 
-Module source: github.com/lucasb-eyer/go-colorful v1.4.1, hsluv.go
+Module source: github.com/lucasb-eyer/go-colorful v1.5.0, hsluv.go
 That file identifies https://github.com/hsluv/hsluv-go as its source under
 MIT, but its original notice is not in the module's root LICENSE. This
 notice is preserved for the derived source; its inclusion does not assert
@@ -183,3 +183,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+4. Segment asm license
+======================
+
+Module: github.com/segmentio/asm v1.2.1
+Its root LICENSE is MIT No Attribution (MIT-0), not the MIT License
+attributed to this version in D2's THIRD_PARTY_NOTICES.txt. The module's
+actual LICENSE is installed with the other Go module license files.
