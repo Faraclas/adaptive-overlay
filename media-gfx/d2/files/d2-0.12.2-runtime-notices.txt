@@ -1,7 +1,7 @@
-D2 0.11.0 supplemental runtime notices
+D2 0.12.2 supplemental runtime notices
 ====================================
 
-Companion to d2-0.11.0-bundled-notices.txt. The original section
+Companion to d2-0.12.2-bundled-notices.txt. The original section
 numbers are retained. These source-header extracts supplement, and
 do not replace, the licenses and notices installed from Go modules.
 
@@ -10,7 +10,7 @@ do not replace, the licenses and notices installed from Go modules.
 
 D2 file: internal/font/subsetFont.go
 Source:
-https://github.com/d2lang/d2/blob/36a642ad864956629474c18ceab7ed9e6132ef3f/internal/font/subsetFont.go
+https://github.com/d2lang/d2/blob/8b81654e9dad9efa1127d9538d51f806dc350770/internal/font/subsetFont.go
 Original header identifies https://github.com/jung-kurt/gofpdf.
 
 Go module: codeberg.org/go-pdf/fpdf v0.12.0

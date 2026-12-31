@@ -14,13 +14,13 @@ inherit go-module
 
 DESCRIPTION="Declarative diagramming language with native SVG, PNG, and PDF export"
 HOMEPAGE="https://d2lang.com https://github.com/d2lang/d2"
-# v0.11.0: 36a642ad864956629474c18ceab7ed9e6132ef3f
+# v0.12.2: 8b81654e9dad9efa1127d9538d51f806dc350770
 SRC_URI="
 	https://github.com/d2lang/d2/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/Faraclas/adaptive-overlay/releases/download/d2-deps-${PV}/${P}-go-deps.tar.xz
 "
 
-LICENSE="Apache-2.0 BSD BSD-2 EPL-2.0 ISC MIT MPL-2.0 OFL-1.1
+LICENSE="Apache-2.0 BSD BSD-2 EPL-2.0 ISC MIT MIT-0 MPL-2.0 OFL-1.1
 	SunSoft Unicode-3.0 Unicode-DFS-2016"
 SLOT="0"
 KEYWORDS="~amd64"
@@ -28,7 +28,7 @@ IUSE="+mcp test video"
 RESTRICT="!test? ( test )"
 
 BDEPEND="
-	>=dev-lang/go-1.27.4:=
+	>=dev-lang/go-1.27.5:=
 	test? ( dev-vcs/git )
 "
 RDEPEND="video? ( >=media-video/ffmpeg-5.1 )"
