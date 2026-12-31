@@ -22,7 +22,7 @@ else
 	KEYWORDS="~amd64"
 fi
 
-LICENSE="MIT"
+LICENSE="Apache-2.0 BSD BSD-2 BlueOak-1.0.0 ISC MIT"
 SLOT="0"
 IUSE="computer-use"
 # Upstream hermetic test suite expects a live Git repository checkout and runs
@@ -47,17 +47,22 @@ RDEPEND="
 	sys-apps/ripgrep
 	sys-apps/ripgrep-all
 	dev-python/croniter[${PYTHON_USEDEP}]
+	>=dev-python/cryptography-51.0.1[${PYTHON_USEDEP}]
 	dev-python/ddgs[${PYTHON_USEDEP}]
 	dev-python/dulwich[${PYTHON_USEDEP}]
+	>=dev-python/fido2-2.3[${PYTHON_USEDEP}]
+	<dev-python/fido2-3[${PYTHON_USEDEP}]
 	>=dev-python/gigachat-0.2.1[${PYTHON_USEDEP}]
 	>=dev-python/httptools-0.8.0[${PYTHON_USEDEP}]
 	dev-python/httpx2[${PYTHON_USEDEP}]
 	>=dev-python/jsonschema-4.0[${PYTHON_USEDEP}]
 	>=dev-python/mcp-1.30[${PYTHON_USEDEP}]
 	>=dev-python/openai-1.66.0[${PYTHON_USEDEP}]
+	dev-python/packaging[${PYTHON_USEDEP}]
 	>=dev-python/pillow-13.0.0[${PYTHON_USEDEP}]
-	dev-python/pip[${PYTHON_USEDEP}]
-	>=dev-python/pypdf-7.0[${PYTHON_USEDEP}]
+	>=dev-python/pip-26.2.2[${PYTHON_USEDEP}]
+	>=dev-python/prompt-toolkit-3.0.50[${PYTHON_USEDEP}]
+	>=dev-python/pypdf-7.4.2[${PYTHON_USEDEP}]
 	>=dev-python/pytest-7.0[${PYTHON_USEDEP}]
 	>=dev-python/pytest-timeout-2.1[${PYTHON_USEDEP}]
 	>=dev-python/pytest-xdist-3.5[${PYTHON_USEDEP}]
@@ -66,16 +71,17 @@ RDEPEND="
 	>=dev-python/pyyaml-6.0[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
 	dev-python/socksio[${PYTHON_USEDEP}]
-	dev-python/starlette[${PYTHON_USEDEP}]
+	>=dev-python/starlette-1.11.1[${PYTHON_USEDEP}]
 	dev-python/tqdm[${PYTHON_USEDEP}]
 	>=dev-python/tree-sitter-0.23.2[${PYTHON_USEDEP}]
 	>=dev-python/tree-sitter-language-pack-0.9.1[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.5.0[${PYTHON_USEDEP}]
 	dev-python/tzdata[${PYTHON_USEDEP}]
+	>=dev-python/urllib3-2.8.1[${PYTHON_USEDEP}]
 	>=dev-python/uvicorn-0.30[${PYTHON_USEDEP}]
 	>=dev-python/uvloop-0.15.1[${PYTHON_USEDEP}]
 	>=dev-python/watchfiles-0.20[${PYTHON_USEDEP}]
-	dev-python/websockets[${PYTHON_USEDEP}]
+	>=dev-python/websockets-15.0.1[${PYTHON_USEDEP}]
 	computer-use? (
 		media-gfx/scrot
 		x11-base/xorg-server[xvfb]
@@ -87,10 +93,11 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 
 src_prepare() {
-	# 1. Strip unused lazy-only huggingface_hub dependency.
-	# 2. Relax mcp and tree-sitter upper bounds for adaptive-overlay/::gentoo.
+	# 1. Strip unused lazy-only huggingface_hub and its transitive filelock floor.
+	# 2. Relax mcp and tree-sitter bounds for ::gentoo/adaptive-overlay.
 	sed -i \
 		-e '/"huggingface_hub",/d' \
+		-e '/"filelock>=[^"]*",/d' \
 		-e 's/"mcp>=[^"]*"/"mcp>=1.30"/' \
 		-e 's/"tree-sitter>=0.23.2,<0.25"/"tree-sitter>=0.23.2"/' \
 		pyproject.toml || die
