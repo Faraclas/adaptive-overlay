@@ -1,15 +1,15 @@
-D2 0.11.0 supplemental bundled notices
+D2 0.12.2 supplemental bundled notices
 ======================================
 
 D2 source: https://github.com/d2lang/d2
-Version: v0.11.0
-Source commit: 36a642ad864956629474c18ceab7ed9e6132ef3f
+Version: v0.12.2
+Source commit: 8b81654e9dad9efa1127d9538d51f806dc350770
 
 This file supplements, and does not replace, D2's LICENSE.txt,
 THIRD_PARTY_NOTICES.txt, package-local notices, and the license and notice
 files supplied by its Go modules. The ebuild installs the upstream font,
 Pixel, and github-markdown-css notices alongside THIRD_PARTY_NOTICES.txt.
-The companion d2-0.11.0-module-sources.txt records the exact source archive
+The companion d2-0.12.2-module-sources.txt records the exact source archive
 and module graph. Source comment markers have been removed from the inline
 notices below; license text may be line-wrapped.
 
@@ -93,7 +93,7 @@ written authorization of the copyright holder.
 2. Unicode 17.0.0 data: Unicode License V3
 ==========================================
 
-Modules: github.com/go-text/typesetting v0.3.4 and golang.org/x/text v0.44.0.
+Modules: github.com/go-text/typesetting v0.3.4 and golang.org/x/text v0.45.0.
 The go-text internal/unicodedata tables and x/text unicode/norm tables include
 Unicode 17.0.0 data. The Unicode 17.0.0 attribution below is retained from
 the official data release:
@@ -153,7 +153,7 @@ authorization of the copyright holder.
 3. HSLuv: original MIT notice
 =============================
 
-Module source: github.com/lucasb-eyer/go-colorful v1.4.1, hsluv.go
+Module source: github.com/lucasb-eyer/go-colorful v1.5.0, hsluv.go
 That file identifies https://github.com/hsluv/hsluv-go as its source under
 MIT, but its original notice is not in the module's root LICENSE. This
 notice is preserved for the derived source; its inclusion does not assert
@@ -172,6 +172,38 @@ in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+4. Okhsl and Okhsv: inline MIT notice
+=====================================
+
+Module source: github.com/lucasb-eyer/go-colorful v1.5.0, okhsl.go
+The file is ported from Björn Ottosson's reference code. Its notice is not
+in the module's root LICENSE, so it is preserved here; its inclusion does not
+assert that every routine survives linking into the D2 executable.
+Sources:
+https://bottosson.github.io/posts/colorpicker/
+https://bottosson.github.io/posts/gamutclipping/
+
+Copyright (c) 2021 Björn Ottosson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
