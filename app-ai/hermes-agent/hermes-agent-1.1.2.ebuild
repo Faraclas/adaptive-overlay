@@ -11,8 +11,8 @@ inherit distutils-r1 systemd
 DESCRIPTION="The agent that grows with you"
 HOMEPAGE="https://github.com/NousResearch/hermes-agent"
 
-# Tag v1.0.7 commit for install-stamp.json provenance
-HERMES_COMMIT="364f6582025d4c9c85690e1030924699f175b02d"
+# Tag v1.1.2 commit for install-stamp.json provenance
+HERMES_COMMIT="d8778557d325ba4ad5c7da02ec9717c7e7b72e66"
 # github-copilot plugin (Copilot left core in 0.22.6): the sha the core's
 # plugin-catalog/github-copilot.yaml pins. Bump together with that file.
 HERMES_COPILOT_COMMIT="49f0c0fa124107ab6e672dfe187ddd669f648bd6"
@@ -38,7 +38,7 @@ SRC_URI+="
 
 LICENSE="MIT"
 SLOT="0"
-IUSE="browser computer-use +copilot +dashboard discord +mcp +websearch"
+IUSE="browser computer-use +copilot dashboard discord +mcp +webapp +websearch"
 # Google Chrome providers are glibc-only. The elibc_glibc guard in
 # RDEPEND is also needed: pkgcheck does not apply REQUIRED_USE elibc logic
 # when solving deps on musl profiles.
@@ -91,7 +91,7 @@ RDEPEND="
 	dev-python/qrcode[${PYTHON_USEDEP}]
 	dev-python/firecrawl-anydoc[${PYTHON_USEDEP}]
 	net-libs/nodejs
-	browser? ( dev-python/browser-harness[${PYTHON_USEDEP}] )
+	browser? ( >=dev-python/browser-harness-0.1.16[${PYTHON_USEDEP}] )
 	elibc_glibc? (
 		browser? (
 			|| (
@@ -107,7 +107,8 @@ RDEPEND="
 		dev-python/ddgs[${PYTHON_USEDEP}]
 	)
 	computer-use? (
-		x11-misc/cua-driver
+		>=x11-misc/cua-driver-0.76.3
+		>=dev-python/quickjs-ng-0.18.0.2[${PYTHON_USEDEP}]
 		dev-python/starlette[${PYTHON_USEDEP}]
 	)
 	discord? (
@@ -127,17 +128,34 @@ hermes_agent_prepare_node_deps() {
 		return
 	fi
 	local workspaces=(
-		--workspace apps/shared
-		--workspace ui-tui
-		--workspace ui-tui/packages/hermes-ink
+		apps/shared
+		ui-tui
+		ui-tui/packages/hermes-ink
 	)
 	if use dashboard; then
-		workspaces+=( --workspace web )
+		workspaces+=( web )
 	fi
+	if use webapp; then
+		workspaces+=( apps/desktop )
+	fi
+	cat > "${T}/prepare-node-deps.mjs" <<- 'EOF' || die
+	import { resolve } from "node:path";
+	import { pathToFileURL } from "node:url";
+
+	const { prepareNodeDependencies } = await import(
+		pathToFileURL(resolve("scripts/build/node-deps.mjs")).href
+	);
+	prepareNodeDependencies({
+		source: ".",
+		workspaces: process.argv.slice(2),
+		electron: false,
+	});
+	EOF
 	PATH="${WORKDIR}/package:${PATH}" \
 	PNPM_HOME="${T}/pnpm" \
 	npm_config_store_dir="${T}/pnpm-store" \
-		node scripts/build/node-deps.mjs --source . "${workspaces[@]}" || die
+	pnpm_config_ignore_scripts=true \
+		node "${T}/prepare-node-deps.mjs" "${workspaces[@]}" || die
 }
 
 hermes_agent_build_tui() {
@@ -152,17 +170,25 @@ hermes_agent_build_web() {
 	node scripts/build/web.mjs || die
 }
 
+hermes_agent_build_webapp() {
+	hermes_agent_prepare_node_deps
+	rm -rf "${T}/webapp_dist" || die
+	RAYON_NUM_THREADS=4 \
+	NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}" \
+		node scripts/build/webapp.mjs --source . --out "${T}/webapp_dist" || die
+}
+
 PATCHES=(
 	# computer_use: reconnect after mcp 2.x MCPError(CONNECTION_CLOSED) (a dead
 	# cua-driver otherwise breaks every later call until restart), and add
 	# action="release" to end this session's desktop connection cleanly, and
 	# revive a dead private (yolo/bounded) cua-driver daemon on reconnect.
-	"${FILESDIR}/${PN}-0.23.6-computer-use-release-reconnect.patch"
+	"${FILESDIR}/${PN}-1.1.2-computer-use-release-reconnect.patch"
 	# Find install-stamp.json in hermes_cli/, where python_install puts it.
 	"${FILESDIR}/${PN}-0.22.5-install-stamp-path.patch"
 	# Live catalog for a plan host (api.business.githubcopilot.com) in
 	# model.base_url instead of the static fallback list.
-	"${FILESDIR}/${PN}-1.0.3-copilot-plan-host-catalog.patch"
+	"${FILESDIR}/${PN}-1.1.2-copilot-plan-host-catalog.patch"
 	# The bundled github-copilot plugin counts as installed: no "Copilot is
 	# off" notice and no catalog fetch of a second copy on every start.
 	"${FILESDIR}/${PN}-0.23.6-bundled-left-core-plugin.patch"
@@ -181,6 +207,8 @@ src_prepare() {
 	        os.environ.setdefault("HERMES_NODE", "/usr/bin/node")
 	    if os.path.isfile("/usr/bin/cua-driver"):
 	        os.environ.setdefault("HERMES_CUA_DRIVER_CMD", "/usr/bin/cua-driver")
+	    if os.path.isfile("/usr/share/hermes-agent/webapp_dist/index.html"):
+	        os.environ.setdefault("HERMES_WEBAPP_DIST", "/usr/share/hermes-agent/webapp_dist")
 	EOF
 
 	cat > "${T}/install-stamp.json" <<- EOF || die
@@ -211,6 +239,9 @@ src_compile() {
 	hermes_agent_build_tui
 	if use dashboard; then
 		hermes_agent_build_web
+	fi
+	if use webapp; then
+		hermes_agent_build_webapp
 	fi
 }
 
@@ -265,6 +296,10 @@ src_install() {
 	if use dashboard; then
 		systemd_douserunit "${FILESDIR}/hermes-dashboard.service"
 	fi
+	if use webapp; then
+		insinto /usr/share/${PN}
+		doins -r "${T}/webapp_dist"
+	fi
 }
 
 pkg_postinst() {
@@ -302,6 +337,17 @@ pkg_postinst() {
 		elog "  Remote access: ssh -L 9119:127.0.0.1:9119 <user>@<host>"
 		elog "    then open http://localhost:9119"
 		elog "  After every Hermes upgrade: systemctl --user restart hermes-dashboard"
+	fi
+
+	if use webapp; then
+		elog " "
+		elog "===== Hermes webapp (browser-hosted Desktop, 127.0.0.1:9120) ====="
+		elog "  Served by the gateway; enable and open (as your user):"
+		elog "    1. hermes webapp"
+		elog "  Or enable headlessly in ~/.hermes/config.yaml:"
+		elog "    1. hermes config set webapp.enabled true"
+		elog "    2. systemctl --user restart hermes-gateway"
+		elog "  Remote access: ssh -L 9120:127.0.0.1:9120 <user>@<host>"
 	fi
 
 	if use browser; then

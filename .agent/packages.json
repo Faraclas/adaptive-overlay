@@ -205,6 +205,17 @@
   },
   {
     "category": "dev-python",
+    "name": "quickjs-ng",
+    "upstream_repo": "genotrance/quickjs-ng",
+    "upstream_type": "manual",
+    "version_pattern": null,
+    "build_system": "python",
+    "repackage": false,
+    "auto_upgrade": false,
+    "notes": "hermes-agent computer_use dependency (pinned there). Follow PyPI and hermes-agent's pin."
+  },
+  {
+    "category": "dev-python",
     "name": "fetch-use",
     "upstream_repo": null,
     "upstream_type": "manual",
